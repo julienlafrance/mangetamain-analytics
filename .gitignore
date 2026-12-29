@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tools
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+
+# Data: never in the repository
+/data/
+*.parquet
+*.csv
+
+# System and editors
+.DS_Store
+.idea/
+.vscode/

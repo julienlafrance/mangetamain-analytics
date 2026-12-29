@@ -1,0 +1,783 @@
+/* Streamlit 1.50 internal class names: check this file before upgrading Streamlit. */
+
+/* Fonts: Michroma (titles), Inter (text) */
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp');
+
+/* Colour variables */
+:root {
+    --primary-color: #FF8C00;
+    --secondary-accent: #FFD700;
+    --background-color: #1E1E1E;
+    --secondary-background-color: #333333;
+    --text-color: #F0F0F0;
+    --text-secondary-color: #888888;
+    --font-heading: 'Michroma', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --success-color: #28A745;
+    --warning-color: #FFC107;
+    --error-color: #DC3545;
+    --info-color: #17A2B8;
+}
+
+/* No empty space at the top */
+
+.main .block-container {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.main {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+section.main > div {
+    padding-top: 0 !important;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: #000000;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+[data-testid="stSidebarCollapseButton"],
+[data-testid="collapsedControl"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+section[data-testid="stSidebar"] {
+    transform: none !important;
+    transition: none !important;
+}
+
+section[data-testid="stSidebar"][aria-expanded="false"] {
+    transform: none !important;
+    margin-left: 0 !important;
+}
+
+[data-testid="stSidebar"] .block-container {
+    flex: 1;
+    overflow-y: auto;
+}
+
+[data-testid="stSidebar"] .stElementToolbar,
+[data-testid="stSidebar"] [data-testid="stElementToolbar"] {
+    display: none !important;
+}
+
+/* Main area */
+
+.main {
+    background-color: #1e1e1e !important;
+}
+
+.stApp {
+    background-color: #1e1e1e !important;
+}
+
+.block-container {
+    background-color: #1e1e1e !important;
+}
+
+.element-container {
+    background-color: transparent !important;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #000000 !important;
+}
+
+header[data-testid="stHeader"] {
+    background-color: #1e1e1e !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    visibility: hidden !important;
+}
+
+[data-testid="stToolbar"] {
+    background-color: #1e1e1e !important;
+    display: none !important;
+}
+
+/* Typography */
+
+h1, h2, h3 {
+    font-family: 'Michroma', sans-serif !important;
+    color: #FF8C00 !important;
+}
+
+p, div, span, label, button, input, select, textarea {
+    font-family: 'Inter', sans-serif !important;
+    color: #F0F0F0;
+}
+
+[data-testid="stIconMaterial"] {
+    font-family: 'Material Icons', 'Material Icons Outlined', 'Material Icons Round', 'Material Icons Sharp', 'Material Symbols Outlined', 'Material Symbols Rounded', 'Material Symbols Sharp' !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    font-feature-settings: 'liga' 1 !important;
+    -webkit-font-smoothing: antialiased !important;
+    line-height: 1 !important;
+}
+
+label {
+    color: #F0F0F0;
+}
+
+small, .caption {
+    color: #888888;
+}
+
+/* Navigation: radio buttons drawn as a menu */
+
+[data-testid="stSidebar"] h3.sidebar-category-title {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 1.2em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-top: 20px;
+    margin-bottom: 5px;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] > div:has(.stRadio) {
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] .stRadio {
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] div:has(> .stRadio) {
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] .stRadio > label {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+[data-testid="stSidebar"] .stRadio > div,
+[data-testid="stSidebar"] .stRadio > div > div,
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"] {
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"] {
+    background-color: rgba(51, 51, 51, 0.5);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin: 6px 0;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(240, 240, 240, 0.1);
+    font-family: 'Inter', sans-serif;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    max-width: none !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    cursor: pointer !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"] > div {
+    width: 100% !important;
+    flex: 1 !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:nth-child(1)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23F0F0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:nth-child(2)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23F0F0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:nth-child(3)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23F0F0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:nth-child(4)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23F0F0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+[data-testid="stSidebar"] .stRadio input[type="radio"] {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+[data-testid="stSidebar"] .stRadio [data-baseweb="radio"] > div:first-child {
+    display: none !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+    border-color: #FFD700;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:has(input:checked) {
+    background: linear-gradient(90deg, #FF8C00 0%, #FFD700 100%) !important;
+    border: 1px solid #FFD700 !important;
+    box-shadow: 0 2px 8px rgba(255, 140, 0, 0.3) !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:has(input:checked) * {
+    color: #000000 !important;
+}
+xa
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:has(input:checked) p {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:has(input:checked):nth-child(1)::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>') !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:has(input:checked):nth-child(2)::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>') !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:has(input:checked):nth-child(3)::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>') !important;
+}
+
+[data-testid="stSidebar"] .stRadio label[data-baseweb="radio"]:has(input:checked):nth-child(4)::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>') !important;
+}
+
+/* Metrics and cards */
+
+[data-testid="stMetricValue"] {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #888888;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Wrap long labels and values instead of cutting them */
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricValue"] * {
+    white-space: normal;
+}
+
+/* Inputs */
+
+.stSlider {
+    padding: 10px 0;
+}
+
+[data-baseweb="select"] {
+    background-color: #2a2a2a;
+}
+
+[data-baseweb="select"] > div {
+    background-color: #2a2a2a;
+    border-color: #444444;
+}
+
+[data-baseweb="select"]:focus-within > div {
+    border-color: #FF8C00;
+}
+
+/* Buttons */
+
+.stButton > button {
+    background: linear-gradient(90deg, #FF8C00 0%, #FFD700 100%);
+    color: #1E1E1E;
+    border: 1px solid #FFD700;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 2px 8px rgba(255, 140, 0, 0.3);
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 15px;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(90deg, #FFD700 0%, #FF8C00 100%);
+    box-shadow: 0 4px 12px rgba(255, 140, 0, 0.5);
+    transform: translateY(-1px);
+    border-color: #FF8C00;
+}
+
+/* Expanders */
+
+[data-testid="stExpander"] {
+    background-color: #2a2a2a !important;
+    border: 1px solid #333333 !important;
+    border-radius: 8px !important;
+    margin-bottom: 16px !important;
+}
+
+[data-testid="stExpander"] summary {
+    color: #FF8C00 !important;
+    font-weight: 600 !important;
+    font-family: 'Inter', sans-serif !important;
+    padding: 12px 16px !important;
+    cursor: pointer !important;
+    min-height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background-color: #2a2a2a !important;
+    border-radius: 8px !important;
+    border: 1px solid #333333 !important;
+}
+
+[data-testid="stExpander"] summary::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23F0F0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+    background-repeat: no-repeat;
+    background-size: contain;
+    margin-right: 8px;
+}
+
+[data-testid="stExpander"] summary [data-testid="stIconMaterial"] {
+    color: transparent !important;
+}
+
+[data-testid="stExpander"] summary:hover,
+[data-testid="stExpander"] summary:focus,
+[data-testid="stExpander"] summary:active,
+[data-testid="stExpander"] details[open] > summary {
+    background-color: #333333 !important;
+    outline: none !important;
+}
+
+[data-testid="stExpander"] summary > *,
+[data-testid="stExpander"] summary * {
+    background-color: transparent !important;
+}
+
+[data-testid="stExpander"] summary p {
+    margin: 0 !important;
+    display: block !important;
+    flex: 1 1 auto !important;
+}
+
+[data-testid="stExpander"] > div:last-child {
+    padding: 16px !important;
+}
+
+[data-testid="stExpander"] details[open] > div {
+    padding-top: 12px !important;
+}
+
+[data-testid="stExpander"] summary svg {
+    color: #FF8C00 !important;
+    position: static !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+}
+
+/* Tabs */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: transparent;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-radius: 8px 8px 0 0;
+    padding: 12px 24px;
+    border: none;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: #FF8C00;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Tables */
+
+[data-testid="stDataFrame"] {
+    background-color: #2a2a2a !important;
+}
+
+[data-testid="stElementToolbar"],
+[data-testid="stElementToolbar"]:hover,
+[data-testid="stElementToolbar"]:focus {
+    background-color: #2a2a2a !important;
+    border: 1px solid #444444 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+    color: var(--text-color) !important;
+}
+
+[data-testid="stElementToolbar"] *,
+[data-testid="stElementToolbar"] svg {
+    color: var(--text-color) !important;
+    fill: var(--text-color) !important;
+}
+
+[data-testid="stElementToolbar"] button:hover {
+    background-color: #3a3a3a !important;
+}
+
+[data-baseweb="tooltip"],
+[data-baseweb="tooltip"] *,
+[role="tooltip"] {
+    background: #333333 !important;
+    background-color: #333333 !important;
+    color: #F0F0F0 !important;
+    border: 1px solid #444444 !important;
+}
+
+[data-testid="stElementToolbar"],
+[data-testid="stElementToolbar"] *,
+[data-testid="stElementToolbar"] svg {
+    background: #2a2a2a !important;
+    background-color: #2a2a2a !important;
+    color: var(--text-color) !important;
+    fill: var(--text-color) !important;
+    border-color: #444444 !important;
+}
+
+[data-baseweb="popover"],
+[data-baseweb="layer"] [role="tooltip"],
+[data-baseweb="layer"] [data-baseweb="popover"] {
+    background: #333333 !important;
+    background-color: #333333 !important;
+    color: #F0F0F0 !important;
+    border: 1px solid #444444 !important;
+}
+
+div[data-testid="stElementToolbar"],
+div[role="group"][aria-label="Element toolbar"] {
+    background: #2a2a2a !important;
+    background-color: #2a2a2a !important;
+    border: 1px solid #444444 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+}
+
+button[kind="elementToolbar"],
+button[data-testid^="stBaseButton-elementToolbar"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+button[kind="elementToolbar"]:hover,
+button[kind="elementToolbar"]:focus,
+button[data-testid^="stBaseButton-elementToolbar"]:hover,
+button[data-testid^="stBaseButton-elementToolbar"]:focus {
+    background: #3a3a3a !important;
+    background-color: #3a3a3a !important;
+}
+
+button[kind="elementToolbar"] svg,
+button[data-testid^="stBaseButton-elementToolbar"] svg {
+    color: var(--text-color) !important;
+    fill: var(--text-color) !important;
+}
+
+[role="group"][aria-label="Element toolbar"] button,
+[role="group"][aria-label="Element toolbar"] button *,
+[role="group"][aria-label="Element toolbar"] [data-baseweb="button"],
+[role="group"][aria-label="Element toolbar"] [data-baseweb="button"] *,
+[data-testid="stElementToolbarButton"],
+[data-testid="stElementToolbarButton"] *,
+[data-testid="stTooltipHoverTarget"],
+[data-testid="stTooltipHoverTarget"] * {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+[role="group"][aria-label="Element toolbar"] button::before,
+[role="group"][aria-label="Element toolbar"] button::after,
+[role="group"][aria-label="Element toolbar"] [data-baseweb="button"]::before,
+[role="group"][aria-label="Element toolbar"] [data-baseweb="button"]::after,
+[data-testid="stElementToolbarButton"]::before,
+[data-testid="stElementToolbarButton"]::after,
+[data-testid="stElementToolbarButton"] *::before,
+[data-testid="stElementToolbarButton"] *::after,
+[data-testid="stTooltipHoverTarget"]::before,
+[data-testid="stTooltipHoverTarget"]::after,
+[data-testid="stTooltipHoverTarget"] *::before,
+[data-testid="stTooltipHoverTarget"] *::after,
+button[kind="elementToolbar"]::before,
+button[kind="elementToolbar"]::after,
+button[data-testid^="stBaseButton-elementToolbar"]::before,
+button[data-testid^="stBaseButton-elementToolbar"]::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+[role="group"][aria-label="Element toolbar"] button:hover,
+[role="group"][aria-label="Element toolbar"] [data-baseweb="button"]:hover,
+[data-testid="stElementToolbarButton"]:hover,
+[data-testid="stTooltipHoverTarget"]:hover {
+    background: #3a3a3a !important;
+    background-color: #3a3a3a !important;
+    border-radius: 4px !important;
+}
+
+[role="group"][aria-label="Element toolbar"] button svg,
+[role="group"][aria-label="Element toolbar"] button svg *,
+[role="group"][aria-label="Element toolbar"] [data-baseweb="button"] svg,
+[role="group"][aria-label="Element toolbar"] [data-baseweb="button"] svg *,
+[data-testid="stElementToolbarButton"] svg,
+[data-testid="stElementToolbarButton"] svg * {
+    color: var(--text-color) !important;
+    fill: var(--text-color) !important;
+    stroke: var(--text-color) !important;
+}
+
+[data-testid="stDataFrame"] > div {
+    background-color: #2a2a2a !important;
+}
+
+[data-testid="stDataFrame"] thead tr th,
+.stDataFrame thead tr th {
+    background-color: #1a1a1a !important;
+    color: #FF8C00 !important;
+    font-weight: 600 !important;
+    font-family: 'Inter', sans-serif !important;
+    border-bottom: 2px solid #444444 !important;
+}
+
+[data-testid="stDataFrame"] tbody tr td,
+.stDataFrame tbody tr td {
+    background-color: #2a2a2a !important;
+    color: #F0F0F0 !important;
+    border-bottom: 1px solid #444444 !important;
+}
+
+[data-testid="stDataFrame"] tbody tr:nth-child(even) td,
+.stDataFrame tbody tr:nth-child(even) td {
+    background-color: #333333 !important;
+}
+
+[data-testid="stDataFrame"] tbody tr:hover td,
+.stDataFrame tbody tr:hover td {
+    background-color: #3a3a3a !important;
+}
+
+/* Messages (info, success, warning, error) */
+
+[data-baseweb="notification"] {
+    background: #333333 !important;
+    border: none !important;
+    border-left: 4px solid #FF8C00 !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+    color: #F0F0F0 !important;
+    box-shadow: 0 2px 8px rgba(255, 140, 0, 0.15) !important;
+}
+
+[data-baseweb="notification"] div {
+    color: #F0F0F0 !important;
+}
+
+[data-baseweb="notification"] svg {
+    fill: #FFD700 !important;
+}
+
+[data-baseweb="notification"][kind="success"] {
+    background: #333333 !important;
+    border-left: 4px solid #28A745 !important;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.15) !important;
+}
+
+[data-baseweb="notification"][kind="success"] svg {
+    fill: #28A745 !important;
+}
+
+[data-baseweb="notification"][kind="warning"] {
+    background: #333333 !important;
+    border-left: 4px solid #FFC107 !important;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15) !important;
+    color: #F0F0F0 !important;
+}
+
+[data-baseweb="notification"][kind="warning"] div {
+    color: #F0F0F0 !important;
+}
+
+[data-baseweb="notification"][kind="warning"] svg {
+    fill: #FFC107 !important;
+}
+
+[data-baseweb="notification"][kind="error"] {
+    background: #333333 !important;
+    border-left: 4px solid #DC3545 !important;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.15) !important;
+}
+
+[data-baseweb="notification"][kind="error"] svg {
+    fill: #DC3545 !important;
+}
+
+/* Links */
+
+a {
+    color: #FF8C00;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+a:hover {
+    color: #FFD700;
+}
+
+.badge {
+    display: inline-block;
+    border-radius: 50px;
+    padding: 8px 16px;
+    margin: 10px 0;
+    background-color: var(--success-color);
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.card {
+    background-color: #333333;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.footer-card {
+    margin-top: 3rem;
+    padding: 12px 20px;
+    color: #888888;
+    font-size: 0.875rem;
+}
+
+.footer-card b {
+    color: #F0F0F0;
+}
+
+/* Scrollbars */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555555;
+}
+
+/* Small screens */
+
+@media (max-width: 768px) {
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+}
+
+[data-testid="stElementToolbarButtonContainer"] {
+    background: #2a2a2a !important;
+    border: 1px solid #444444 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.45) !important;
+    border-radius: 8px !important;
+}
+
+[data-testid="stElementToolbarButton"],
+[data-testid="stElementToolbarButton"] > *,
+[data-testid="stElementToolbarButton"] * {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stElementToolbarButton"]:hover {
+    background: #3a3a3a !important;
+    border-radius: 4px !important;
+}
+
+[data-testid="stElementToolbarButton"] svg,
+[data-testid="stElementToolbarButton"] svg * {
+    color: var(--text-color) !important;
+    fill: var(--text-color) !important;
+    stroke: var(--text-color) !important;
+}
