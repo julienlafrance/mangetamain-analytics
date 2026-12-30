@@ -29,7 +29,7 @@ def _read_prepared(path: Path, date_col: str) -> pl.DataFrame:
             source=str(path),
             detail=f"wrong weekend flag on {wrong} rows, run the data preparation again",
         )
-    logger.info(f"{path} : {df.height} rows")
+    logger.info(f"{path}: {df.height} rows")
     return df
 
 

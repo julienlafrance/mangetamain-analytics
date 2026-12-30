@@ -80,10 +80,10 @@ def _recipe_rows(rng: np.random.Generator, effects: dict) -> list[dict]:
     peak = effects["peak_year"]
     weights = np.array(
         [
-            effects["weekday_weights"][j.weekday()]
-            * effects["season_weights"][_season(j.month)]
-            * (1.0 if peak is None else 0.4 + np.exp(-(((j.year - peak) / 4) ** 2)))
-            for j in days
+            effects["weekday_weights"][day.weekday()]
+            * effects["season_weights"][_season(day.month)]
+            * (1.0 if peak is None else 0.4 + np.exp(-(((day.year - peak) / 4) ** 2)))
+            for day in days
         ]
     )
     dates = rng.choice(len(days), size=N_RECIPES, p=weights / weights.sum())
@@ -137,11 +137,11 @@ def _recipe_rows(rng: np.random.Generator, effects: dict) -> list[dict]:
 
 def _rating_rows(rng: np.random.Generator, effects: dict) -> list[dict]:
     """At least 105 usable ratings per month: the application drops months with fewer than 100."""
-    months = [(a, m) for a in range(START.year, END.year + 1) for m in range(1, 13)]
+    months = [(year, m) for year in range(START.year, END.year + 1) for m in range(1, 13)]
     base = 110
     remaining = N_RATINGS - base * len(months)
     peak = effects["peak_year"]
-    weights = np.array([1.0 if peak is None else np.exp(-(((a - peak) / 3) ** 2)) for a, _ in months])
+    weights = np.array([1.0 if peak is None else np.exp(-(((year - peak) / 3) ** 2)) for year, _ in months])
     volumes = base + rng.multinomial(remaining, weights / weights.sum())
     rows = []
     for (year, m), volume in zip(months, volumes, strict=True):

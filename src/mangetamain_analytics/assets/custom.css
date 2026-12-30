@@ -434,27 +434,6 @@ xa
     flex: 0 0 auto !important;
 }
 
-/* Tabs */
-
-.stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
-    background-color: transparent;
-}
-
-.stTabs [data-baseweb="tab"] {
-    background-color: #2a2a2a;
-    color: #e0e0e0;
-    border-radius: 8px 8px 0 0;
-    padding: 12px 24px;
-    border: none;
-}
-
-.stTabs [aria-selected="true"] {
-    background-color: #FF8C00;
-    color: white;
-    font-family: 'Inter', sans-serif;
-}
-
 /* Tables */
 
 [data-testid="stDataFrame"] {
