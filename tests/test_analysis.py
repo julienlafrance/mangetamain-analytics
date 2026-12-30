@@ -90,6 +90,13 @@ def test_presence_p_with_yates_correction():
     assert statistics.presence_p([10, 20], [50, 50]) == pytest.approx(expected)
 
 
+def test_holm_adjustment():
+    # Sorted: 0.01 * 5 = 0.05, 0.025 * 4 = 0.10, 0.03 * 3 = 0.09 raised to the 0.10 before it,
+    # 0.6 * 2 = 1.2 limited to 1, then 0.7 * 1 raised to 1.
+    adjusted = statistics.holm([0.03, 0.01, 0.6, 0.025, 0.7])
+    assert adjusted.tolist() == pytest.approx([0.10, 0.05, 1, 0.10, 1])
+
+
 # Summary and trends
 
 

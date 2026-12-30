@@ -72,19 +72,21 @@ The complexity score is ln(1 + minutes) + steps + 0.5 × ingredients, a conventi
 
 ## Weekdays against weekends
 
-| Measure | Weekday | Weekend | Gap | p-value (Welch's t-test) |
-| --- | --- | --- | --- | --- |
-| Preparation time (min) | 42.43 | 42.46 | +0.07% | 0.869 |
-| Complexity score | 17.101 | 17.048 | -0.31% | 0.133 |
-| Steps | 9.211 | 9.170 | -0.44% | 0.144 |
-| Ingredients | 8.785 | 8.757 | -0.32% | 0.153 |
-| Calories (kcal) | 456.5 | 445.6 | -2.38% | 0.021 |
-| Carbs (% daily value) | 15.15 | 14.63 | -3.42% | 0.059 |
-| Fat (% daily value) | 34.79 | 34.17 | -1.77% | 0.109 |
-| Protein (% daily value) | 32.65 | 31.67 | -3.01% | 3.5e-04 |
-| Saturated fat (% daily value) | 43.93 | 43.40 | -1.21% | 0.306 |
-| Sugar (% daily value) | 82.27 | 77.59 | -5.68% | 0.068 |
-| Sodium (% daily value) | 27.58 | 27.75 | +0.61% | 0.774 |
+| Measure | Weekday | Weekend | Gap | p-value (Welch's t-test) | Adjusted p-value (Holm) |
+| --- | --- | --- | --- | --- | --- |
+| Preparation time (min) | 42.43 | 42.46 | +0.07% | 0.869 | 1.000 |
+| Complexity score | 17.101 | 17.048 | -0.31% | 0.133 | 0.797 |
+| Steps | 9.211 | 9.170 | -0.44% | 0.144 | 0.797 |
+| Ingredients | 8.785 | 8.757 | -0.32% | 0.153 | 0.797 |
+| Calories (kcal) | 456.5 | 445.6 | -2.38% | 0.021 | 0.212 |
+| Carbs (% daily value) | 15.15 | 14.63 | -3.42% | 0.059 | 0.527 |
+| Fat (% daily value) | 34.79 | 34.17 | -1.77% | 0.109 | 0.764 |
+| Protein (% daily value) | 32.65 | 31.67 | -3.01% | 3.5e-04 | 0.004 |
+| Saturated fat (% daily value) | 43.93 | 43.40 | -1.21% | 0.306 | 0.919 |
+| Sugar (% daily value) | 82.27 | 77.59 | -5.68% | 0.068 | 0.543 |
+| Sodium (% daily value) | 27.58 | 27.75 | +0.61% | 0.774 | 1.000 |
+
+The adjusted p-values allow for the 11 tests of this table.
 
 Largest frequency gaps, among terms found in at least 1% of recipes (average of weekdays and weekends)
 and with p < 0.05 (Chi-squared): ingredient `ground cinnamon` (+0.35 points on weekends)
@@ -134,4 +136,5 @@ interval allow for it up to 12 months apart (Newey-West).
 - The tests treat recipes as independent, but 40% of them come from 1% of the 25,664
   contributors, and 49% were posted on the same day as another by the same person.
   The p-values are approximate.
-- Many tests are run without correcting for their number: an isolated p-value close to 0.05 proves little.
+- Only the adjusted p-values of the weekday and weekend averages allow for the number of tests. Elsewhere,
+  an isolated p-value close to 0.05 proves little.

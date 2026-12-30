@@ -11,6 +11,13 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 FINDINGS = (ROOT / "docs" / "findings.md").read_text(encoding="utf-8")
 
 
+def weekend_rows() -> dict[str, list[str]]:
+    """Weekday, weekend, gap, p-value and adjusted p-value of each measure in the findings."""
+    section = FINDINGS.split("## Weekdays against weekends")[1].split("Largest")[0]
+    rows = re.findall(r"^\| ([A-Z].+?) \| (\d.*) \|$", section, flags=re.M)
+    return {measure: cells.split(" | ") for measure, cells in rows}
+
+
 def test_readme_demo_figures_are_those_of_the_demo(with_effects):
     shown = metrics(open_page(with_effects, "weekend"))
     weekday, weekend = shown["Weekday (recipes/day)"], shown["Weekend (recipes/day)"]
@@ -20,13 +27,13 @@ def test_readme_demo_figures_are_those_of_the_demo(with_effects):
 def test_readme_full_figures_are_in_the_findings():
     weekday, weekend = re.search(r"\| Recipes posted per day \| ([\d.]+) \| ([\d.]+) \|", README).groups()
     assert f"**{weekday} recipes per weekday** against **{weekend} per weekend day**" in FINDINGS
-    rows = re.findall(r"^\| (.+?) \| ([\d.]+) \| ([\d.]+) \| (\S+) \(Welch\) \|$", README, flags=re.M)
+    rows = re.findall(
+        r"^\| (.+?) \| ([\d.]+) \| ([\d.]+) \| (\S+) \(Welch\) \| (\S+) \|$", README, flags=re.M
+    )
     assert len(rows) == 4
-    for measure, on_weekdays, on_weekends, p_value in rows:
-        assert re.search(
-            rf"{re.escape(measure)} \| {on_weekdays} \| {on_weekends} \| \S+ \| {re.escape(p_value)} \|",
-            FINDINGS,
-        )
+    for measure, on_weekdays, on_weekends, p_value, adjusted in rows:
+        found = weekend_rows()[measure]
+        assert (on_weekdays, on_weekends, p_value, adjusted) == (*found[:2], *found[3:])
     quotes = {
         r"([\d,]+) recipes after cleaning": "{} kept",
         r"peaks in 2007 \(([\d,]+) recipes\)": "**2007** with {} recipes",
@@ -45,13 +52,14 @@ def test_readme_full_figures_are_in_the_findings():
 
 
 def test_readme_statements_hold_in_the_findings():
-    section = FINDINGS.split("## Weekdays against weekends")[1].split("Largest")[0]
-    p_values = dict(re.findall(r"^\| (.+?) \|.*\| (\d[\d.e-]*) \|$", section, flags=re.M))
-    assert len(p_values) == 11
-    assert [m for m, p in p_values.items() if float(p) < 0.05] == [
-        "Calories (kcal)",
-        "Protein (% daily value)",
-    ]
+    rows = weekend_rows()
+    assert len(rows) == 11
+    assert [measure for measure, row in rows.items() if float(row[4]) < 0.05] == ["Protein (% daily value)"]
+    gaps = {measure: abs(float(row[2].rstrip("%"))) for measure, row in rows.items()}
+    widest = max(gaps, key=gaps.get)
+    assert f"largest relative gap is {gaps[widest]}% ({widest.split()[0].lower()}," in " ".join(
+        README.split()
+    )
     slopes = dict(re.findall(r"^\| (Steps|Ingredients) \| ([+-][\d.]+) \|", FINDINGS, flags=re.M))
     assert all(float(slope) > 0 for slope in slopes.values())
     seasons = re.findall(

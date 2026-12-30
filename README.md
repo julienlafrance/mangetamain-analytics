@@ -10,16 +10,18 @@ year, the season and the day of the week.
 *Weekend page: output of `make full`, real Food.com data, not redistributed here.*
 
 On the real dataset (200,066 recipes after cleaning), people post twice as many recipes on a weekday as on a
-weekend day, but the recipes themselves hardly differ. Of the eleven measures compared, two have p < 0.05 in
-Welch's t-test, calories and protein, and the largest gap in the use of a tag is 1.12 points (`main-dish`):
+weekend day, but the recipes themselves hardly differ. Of the eleven measures compared, protein is the only one
+whose difference is significant at the 5% level (Welch's t-test) once the p-values are corrected for eleven tests.
+The gaps between these averages are small: the largest relative gap is 5.68% (sugar, not significant). The largest
+gap in the use of a tag is 1.12 points (`main-dish`).
 
-| Full dataset | Weekday | Weekend | p-value |
-|---|---|---|---|
-| Recipes posted per day | 33.2 | 16.2 | < 0.001 (Chi-squared) |
-| Preparation time (min) | 42.43 | 42.46 | 0.869 (Welch) |
-| Complexity score | 17.101 | 17.048 | 0.133 (Welch) |
-| Calories (kcal) | 456.5 | 445.6 | 0.021 (Welch) |
-| Protein (% daily value) | 32.65 | 31.67 | 3.5e-04 (Welch) |
+| Full dataset | Weekday | Weekend | p-value | Adjusted p-value (Holm) |
+|---|---|---|---|---|
+| Recipes posted per day | 33.2 | 16.2 | < 0.001 (Chi-squared) | not adjusted |
+| Preparation time (min) | 42.43 | 42.46 | 0.869 (Welch) | 1.000 |
+| Complexity score | 17.101 | 17.048 | 0.133 (Welch) | 0.797 |
+| Calories (kcal) | 456.5 | 445.6 | 0.021 (Welch) | 0.212 |
+| Protein (% daily value) | 32.65 | 31.67 | 3.5e-04 (Welch) | 0.004 |
 
 The complexity score is a convention of this project: ln(1 + minutes) + steps + 0.5 × ingredients.
 
@@ -103,8 +105,9 @@ licence: check the terms before reusing the data. The dataset comes from the pap
   p-value is 0.068. The page names the file it used; the
   [preparation guide](docs/data-preparation.md#ratings) explains how to switch.
 - **Statistics.** Recipes are treated as independent, although 40% of them come from 1% of the contributors.
-  p-values are not corrected for the number of tests. Those of the yearly regressions treat years
-  as independent, which makes them optimistic. The first and last years are incomplete.
+  Apart from the adjusted p-values above, p-values are not corrected for the number of tests. Those of the
+  yearly regressions treat years as independent, which makes them optimistic. The first and last years are
+  incomplete.
 - **Streamlit is pinned to 1.50**, because the style sheet depends on its internal structure and breaks with 1.69.
   The pages load their fonts from Google.
 

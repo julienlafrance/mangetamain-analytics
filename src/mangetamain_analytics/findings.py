@@ -14,7 +14,7 @@ import polars as pl
 
 from mangetamain_analytics.analysis import ratings as rating_analysis
 from mangetamain_analytics.analysis import seasons, trends, weekend
-from mangetamain_analytics.analysis.statistics import SIGNIFICANCE, Regression, kruskal_p
+from mangetamain_analytics.analysis.statistics import SIGNIFICANCE, Regression, holm, kruskal_p
 from mangetamain_analytics.analysis.summary import contributor_concentration, even_rate_p, summarise
 from mangetamain_analytics.data import config, loaders
 from mangetamain_analytics.data.preparation import clean_and_enrich_interactions, read_raw_interactions
@@ -223,16 +223,19 @@ The complexity score is ln(1 + minutes) + steps + 0.5 × ingredients, a conventi
 
 def weekend_section(recipes: pl.DataFrame) -> str:
     """Content of the recipes: weekdays against weekends."""
+    results = [weekend.compare(recipes, measure) for measure in MEASURES]
+    adjusted = holm([result.p_value for result in results])
     rows = []
-    for measure, (label, digits) in MEASURES.items():
-        result = weekend.compare(recipes, measure)
+    for (label, digits), result, adjusted_p in zip(MEASURES.values(), results, adjusted, strict=True):
         means = [f"{mean:.{digits}f}" for mean in (result.weekday, result.weekend)]
-        rows.append([label, *means, f"{result.gap_pct:+.2f}%", p_text(result.p_value)])
+        rows.append([label, *means, f"{result.gap_pct:+.2f}%", p_text(result.p_value), p_text(adjusted_p)])
     ingredient, ingredient_gap = largest_term_gap(recipes, "ingredients")
     tag, tag_gap = largest_term_gap(recipes, "tags")
     return f"""## Weekdays against weekends
 
-{table(["Measure", "Weekday", "Weekend", "Gap", "p-value (Welch's t-test)"], rows)}
+{table(["Measure", "Weekday", "Weekend", "Gap", "p-value (Welch's t-test)", "Adjusted p-value (Holm)"], rows)}
+
+The adjusted p-values allow for the {len(rows)} tests of this table.
 
 Largest frequency gaps, among terms found in at least 1% of recipes (average of weekdays and weekends)
 and with p < 0.05 (Chi-squared): ingredient `{ingredient}` ({ingredient_gap:+.2f} points on weekends)
@@ -311,7 +314,8 @@ def limits_section(recipes: pl.DataFrame) -> str:
 - The tests treat recipes as independent, but {top:.0f}% of them come from 1% of the {contributors:,}
   contributors, and {same_day:.0f}% were posted on the same day as another by the same person.
   The p-values are approximate.
-- Many tests are run without correcting for their number: an isolated p-value close to 0.05 proves little.
+- Only the adjusted p-values of the weekday and weekend averages allow for the number of tests. Elsewhere,
+  an isolated p-value close to 0.05 proves little.
 """
 
 

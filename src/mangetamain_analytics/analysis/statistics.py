@@ -78,3 +78,17 @@ def presence_p(present: list[int], totals: list[int]) -> float:
     """
     absent = [total - count for count, total in zip(present, totals, strict=True)]
     return stats.chi2_contingency([present, absent]).pvalue
+
+
+def holm(p_values) -> np.ndarray:
+    """p-values adjusted for their number by Holm's method, in the order given.
+
+    The smallest of n p-values is multiplied by n, the next one by n - 1, and so on. An adjusted value is
+    never below the one before it, nor above 1.
+    """
+    p_values = np.asarray(p_values, dtype=float)
+    order = np.argsort(p_values)
+    scaled = p_values[order] * np.arange(len(p_values), 0, -1)
+    adjusted = np.empty_like(p_values)
+    adjusted[order] = np.minimum(np.maximum.accumulate(scaled), 1)
+    return adjusted
