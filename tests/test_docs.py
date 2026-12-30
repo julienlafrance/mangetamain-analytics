@@ -20,11 +20,12 @@ def test_readme_demo_figures_are_those_of_the_demo(with_effects):
 def test_readme_full_figures_are_in_the_findings():
     weekday, weekend = re.search(r"\| Recipes posted per day \| ([\d.]+) \| ([\d.]+) \|", README).groups()
     assert f"**{weekday} recipes per weekday** against **{weekend} per weekend day**" in FINDINGS
-    rows = re.findall(r"^\| (.+?) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \(t-test\) \|$", README, flags=re.M)
-    assert len(rows) == 3
+    rows = re.findall(r"^\| (.+?) \| ([\d.]+) \| ([\d.]+) \| (\S+) \(Welch\) \|$", README, flags=re.M)
+    assert len(rows) == 4
     for measure, on_weekdays, on_weekends, p_value in rows:
         assert re.search(
-            rf"{re.escape(measure)} \| {on_weekdays} \| {on_weekends} \| \S+ \| {p_value} \|", FINDINGS
+            rf"{re.escape(measure)} \| {on_weekdays} \| {on_weekends} \| \S+ \| {re.escape(p_value)} \|",
+            FINDINGS,
         )
     quotes = {
         r"([\d,]+) recipes after cleaning": "{} kept",
@@ -47,7 +48,10 @@ def test_readme_statements_hold_in_the_findings():
     section = FINDINGS.split("## Weekdays against weekends")[1].split("Largest")[0]
     p_values = dict(re.findall(r"^\| (.+?) \|.*\| (\d[\d.e-]*) \|$", section, flags=re.M))
     assert len(p_values) == 11
-    assert [m for m, p in p_values.items() if float(p) < 0.05] == ["Protein (% daily value)"]
+    assert [m for m, p in p_values.items() if float(p) < 0.05] == [
+        "Calories (kcal)",
+        "Protein (% daily value)",
+    ]
     slopes = dict(re.findall(r"^\| (Steps|Ingredients) \| ([+-][\d.]+) \|", FINDINGS, flags=re.M))
     assert all(float(slope) > 0 for slope in slopes.values())
     seasons = re.findall(

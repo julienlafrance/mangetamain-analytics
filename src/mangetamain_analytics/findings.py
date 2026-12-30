@@ -232,7 +232,7 @@ def weekend_section(recipes: pl.DataFrame) -> str:
     tag, tag_gap = largest_term_gap(recipes, "tags")
     return f"""## Weekdays against weekends
 
-{table(["Measure", "Weekday", "Weekend", "Gap", "p-value (t-test)"], rows)}
+{table(["Measure", "Weekday", "Weekend", "Gap", "p-value (Welch's t-test)"], rows)}
 
 Largest frequency gaps, among terms found in at least 1% of recipes (average of weekdays and weekends)
 and with p < 0.05 (Chi-squared): ingredient `{ingredient}` ({ingredient_gap:+.2f} points on weekends)

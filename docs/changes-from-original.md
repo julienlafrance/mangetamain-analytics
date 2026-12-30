@@ -19,6 +19,7 @@ the behaviours that changed. The wrong figures of the original texts are in
 | Weekend "top 20" | Ranked by signed value, which hid the largest decreases | Ranked by size |
 | Diversity charts | Bubble sizes changed at random on each display | Size follows the number of recipes of the year |
 | 95% interval of the mean rating | Wrong formula, far too narrow | Standard error that allows for the correlation between months |
+| Weekday and weekend averages | Student's t-test, which assumes equal variances; the standard deviation of calories is about twice as large on weekdays | Welch's t-test, which does not |
 | Trend of the ratings | p-value computed as if months were independent | Newey-West p-value; the result is also given for other weights |
 | Ratings axes | Fixed; one bar was cut off | Computed from the data |
 | Dispersion bands | Nearly black, called "blue" in the text | Theme colour, called "shaded area" |

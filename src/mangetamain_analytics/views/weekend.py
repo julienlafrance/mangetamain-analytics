@@ -100,7 +100,7 @@ def complexity(recipes: pl.DataFrame, periods: pl.DataFrame) -> None:
 
 
 def nutrition(recipes: pl.DataFrame) -> None:
-    """Nutritional profile, with one t-test per nutrient."""
+    """Nutritional profile, with one Welch's t-test per nutrient."""
     nutrients = {
         "Calories": "calories",
         t("protein_pct_label"): "protein_pct",
@@ -122,7 +122,7 @@ def nutrition(recipes: pl.DataFrame) -> None:
     )
 
     show(charts.nutrition(results))
-    items = [f"{label} ({r.gap_pct:+.1f}%, p = {r.p_value:.3f})" for label, r in significant.items()]
+    items = [f"{label} ({r.gap_pct:+.1f}%, p {format_p(r.p_value)})" for label, r in significant.items()]
     conclusion(
         t("nutrition_interpretation", category="weekend").format(
             items=", ".join(items) or t("none", category="weekend")

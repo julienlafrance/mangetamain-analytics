@@ -1,5 +1,6 @@
 """The verdicts of the conclusions follow the data: tests recomputed here, and the year range."""
 
+import math
 import os
 from pathlib import Path
 from unittest import mock
@@ -24,6 +25,13 @@ def conclusions(folder: Path, page: str) -> list[str]:
     return [i.value for i in open_page(folder, page).main.info if "Statistical interpretation" in i.value]
 
 
+def welch_p(a: pl.Series, b: pl.Series) -> float:
+    """p-value of Welch's t-test, from the means, variances and sizes of the two groups."""
+    va, vb = a.var() / a.len(), b.var() / b.len()
+    freedom = (va + vb) ** 2 / (va**2 / (a.len() - 1) + vb**2 / (b.len() - 1))
+    return 2 * stats.t.sf(abs(a.mean() - b.mean()) / math.sqrt(va + vb), freedom)
+
+
 def p_values(folder: Path) -> dict[tuple[str, int], float]:
     """p-values recomputed with scipy, by page and rank of the conclusion."""
     recipes = pl.read_parquet(folder / config.PREPARED_RECIPES)
@@ -32,8 +40,8 @@ def p_values(folder: Path) -> dict[tuple[str, int], float]:
     weekday, weekend = (recipes.filter(pl.col("weekday").is_in(d)) for d in ([1, 2, 3, 4, 5], [6, 7]))
     return {
         ("seasonality", 1): stats.kruskal(*by_season).pvalue,
-        ("weekend", 1): stats.ttest_ind(weekday["minutes"], weekend["minutes"]).pvalue,
-        ("weekend", 2): stats.ttest_ind(weekday["complexity_score"], weekend["complexity_score"]).pvalue,
+        ("weekend", 1): welch_p(weekday["minutes"], weekend["minutes"]),
+        ("weekend", 2): welch_p(weekday["complexity_score"], weekend["complexity_score"]),
         ("ratings", 4): stats.kruskal(*([*g["rating"]] for g in ratings.partition_by("season"))).pvalue,
     }
 

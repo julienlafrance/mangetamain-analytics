@@ -72,19 +72,19 @@ The complexity score is ln(1 + minutes) + steps + 0.5 × ingredients, a conventi
 
 ## Weekdays against weekends
 
-| Measure | Weekday | Weekend | Gap | p-value (t-test) |
+| Measure | Weekday | Weekend | Gap | p-value (Welch's t-test) |
 | --- | --- | --- | --- | --- |
 | Preparation time (min) | 42.43 | 42.46 | +0.07% | 0.869 |
-| Complexity score | 17.101 | 17.048 | -0.31% | 0.134 |
-| Steps | 9.211 | 9.170 | -0.44% | 0.145 |
-| Ingredients | 8.785 | 8.757 | -0.32% | 0.156 |
-| Calories (kcal) | 456.5 | 445.6 | -2.38% | 0.139 |
-| Carbs (% daily value) | 15.15 | 14.63 | -3.42% | 0.320 |
-| Fat (% daily value) | 34.79 | 34.17 | -1.77% | 0.178 |
-| Protein (% daily value) | 32.65 | 31.67 | -3.01% | 0.001 |
-| Saturated fat (% daily value) | 43.93 | 43.40 | -1.21% | 0.339 |
-| Sugar (% daily value) | 82.27 | 77.59 | -5.68% | 0.361 |
-| Sodium (% daily value) | 27.58 | 27.75 | +0.61% | 0.811 |
+| Complexity score | 17.101 | 17.048 | -0.31% | 0.133 |
+| Steps | 9.211 | 9.170 | -0.44% | 0.144 |
+| Ingredients | 8.785 | 8.757 | -0.32% | 0.153 |
+| Calories (kcal) | 456.5 | 445.6 | -2.38% | 0.021 |
+| Carbs (% daily value) | 15.15 | 14.63 | -3.42% | 0.059 |
+| Fat (% daily value) | 34.79 | 34.17 | -1.77% | 0.109 |
+| Protein (% daily value) | 32.65 | 31.67 | -3.01% | 3.5e-04 |
+| Saturated fat (% daily value) | 43.93 | 43.40 | -1.21% | 0.306 |
+| Sugar (% daily value) | 82.27 | 77.59 | -5.68% | 0.068 |
+| Sodium (% daily value) | 27.58 | 27.75 | +0.61% | 0.774 |
 
 Largest frequency gaps, among terms found in at least 1% of recipes (average of weekdays and weekends)
 and with p < 0.05 (Chi-squared): ingredient `ground cinnamon` (+0.35 points on weekends)

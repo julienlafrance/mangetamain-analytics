@@ -33,7 +33,7 @@ class DailyVolume:
 
 @dataclass(frozen=True)
 class Comparison:
-    """Mean of a measure on weekdays and weekends, with the p-value of Student's t-test."""
+    """Mean of a measure on weekdays and weekends, with the p-value of Welch's t-test."""
 
     weekday: float
     weekend: float
@@ -78,9 +78,13 @@ def daily_volume(recipes: pl.DataFrame) -> DailyVolume:
 
 
 def compare(recipes: pl.DataFrame, measure: str) -> Comparison:
-    """Compare the mean of ``measure`` between weekdays and weekends."""
+    """Compare the mean of ``measure`` between weekdays and weekends.
+
+    Welch's t-test, because the two groups differ in size and, for calories and most nutrients, in variance.
+    """
     weekday, weekend = (recipes.filter(pl.col("is_weekend") == w)[measure].to_numpy() for w in (0, 1))
-    return Comparison(weekday.mean(), weekend.mean(), stats.ttest_ind(weekday, weekend).pvalue)
+    test = stats.ttest_ind(weekday, weekend, equal_var=False)
+    return Comparison(weekday.mean(), weekend.mean(), test.pvalue)
 
 
 def term_gaps(recipes: pl.DataFrame, column: str) -> TermGaps:

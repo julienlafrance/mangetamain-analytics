@@ -205,6 +205,20 @@ def test_comparison_of_means():
     assert not result.significant
 
 
+def test_comparison_does_not_assume_equal_variances():
+    """Regression: Student's t-test pooled the variances of groups that differ in size and spread."""
+    # Seven weekday values, mean 10, variance 42/6 = 7; five weekend values, mean 15, variance 80/4 = 20.
+    # Squared error of the difference 7/7 + 20/5 = 5, so t² = 5² / 5 = 5, with
+    # (1 + 4)² / (1²/6 + 4²/4) = 6 degrees of freedom, for which the Student distribution has a closed form.
+    weekday, weekend_values = [6, 8, 9, 10, 11, 12, 14], [9, 13, 15, 17, 21]
+    table = pl.DataFrame({"is_weekend": [0] * 7 + [1] * 5, "minutes": weekday + weekend_values})
+    result = weekend.compare(table, "minutes")
+    x = 5 / 11  # t² / (t² + 6)
+    assert result.p_value == pytest.approx(1 - math.sqrt(x) * (1 + (1 - x) / 2 + 3 * (1 - x) ** 2 / 8))
+    # With pooled variances, t² = 25 / (12.2 * 12/35) = 5.98 exceeds 4.96, the 5% limit for ten degrees.
+    assert not result.significant
+
+
 def test_term_gaps_keep_frequent_and_significant_terms():
     def baskets(brunch: int, soup: int) -> list[list[str]]:
         return [["brunch"] * (i < brunch) + ["soup"] * (i < soup) + ["salt"] for i in range(1000)]

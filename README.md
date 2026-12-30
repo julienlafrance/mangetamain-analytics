@@ -10,15 +10,16 @@ year, the season and the day of the week.
 *Weekend page: output of `make full`, real Food.com data, not redistributed here.*
 
 On the real dataset (200,066 recipes after cleaning), people post twice as many recipes on a weekday as on a
-weekend day, but the recipes themselves hardly differ. Of the eleven measures compared, protein is the only one
-with p < 0.05 in a t-test, and the largest gap in the use of a tag is 1.12 points (`main-dish`):
+weekend day, but the recipes themselves hardly differ. Of the eleven measures compared, two have p < 0.05 in
+Welch's t-test, calories and protein, and the largest gap in the use of a tag is 1.12 points (`main-dish`):
 
 | Full dataset | Weekday | Weekend | p-value |
 |---|---|---|---|
 | Recipes posted per day | 33.2 | 16.2 | < 0.001 (Chi-squared) |
-| Preparation time (min) | 42.43 | 42.46 | 0.869 (t-test) |
-| Complexity score | 17.101 | 17.048 | 0.134 (t-test) |
-| Protein (% daily value) | 32.65 | 31.67 | 0.001 (t-test) |
+| Preparation time (min) | 42.43 | 42.46 | 0.869 (Welch) |
+| Complexity score | 17.101 | 17.048 | 0.133 (Welch) |
+| Calories (kcal) | 456.5 | 445.6 | 0.021 (Welch) |
+| Protein (% daily value) | 32.65 | 31.67 | 3.5e-04 (Welch) |
 
 The complexity score is a convention of this project: ln(1 + minutes) + steps + 0.5 × ingredients.
 

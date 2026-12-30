@@ -475,29 +475,29 @@ En moyenne, **{weekday} recettes par jour de semaine** contre **{weekend} par jo
         "duration_interpretation": {
             "en": """**Statistical interpretation**
 
-**Student's t-test**: {verdict} (p {p}). Average duration is {weekday:.1f} min on weekdays and {weekend:.1f} min on weekends ({gap:+.2f}%).""",
+**Welch's t-test**: {verdict} (p {p}). Average duration is {weekday:.1f} min on weekdays and {weekend:.1f} min on weekends ({gap:+.2f}%).""",
             "fr": """**Interprétation statistique**
 
-**Test t de Student** : {verdict} (p {p}). La durée moyenne est de {weekday:.1f} min en semaine et de {weekend:.1f} min le week-end ({gap:+.2f}%).""",
+**Test t de Welch** : {verdict} (p {p}). La durée moyenne est de {weekday:.1f} min en semaine et de {weekend:.1f} min le week-end ({gap:+.2f}%).""",
         },
         "complexity_title": {"en": "Complexity", "fr": "Complexité"},
         "complexity_interpretation": {
             "en": """**Statistical interpretation**
 
-**Student's t-test** on the complexity score: {verdict} (p {p}). The average score is {weekday:.2f} on weekdays and {weekend:.2f} on weekends ({gap:+.2f}%).""",
+**Welch's t-test** on the complexity score: {verdict} (p {p}). The average score is {weekday:.2f} on weekdays and {weekend:.2f} on weekends ({gap:+.2f}%).""",
             "fr": """**Interprétation statistique**
 
-**Test t de Student** sur le score de complexité : {verdict} (p {p}). Le score moyen est de {weekday:.2f} en semaine et de {weekend:.2f} le week-end ({gap:+.2f}%).""",
+**Test t de Welch** sur le score de complexité : {verdict} (p {p}). Le score moyen est de {weekday:.2f} en semaine et de {weekend:.2f} le week-end ({gap:+.2f}%).""",
         },
         "nutrition_title": {"en": "Nutrition", "fr": "Nutrition"},
         "nutrition_interpretation": {
             "en": """**Statistical interpretation**
 
-**Student's t-tests** on six nutrients. Those with p < 0.05: {items}.
+**Welch's t-tests** on six nutrients. Those with p < 0.05: {items}.
 The p-values are not corrected for the number of tests.""",
             "fr": """**Interprétation statistique**
 
-**Tests t de Student** sur six nutriments. Ceux où p < 0.05 : {items}.
+**Tests t de Welch** sur six nutriments. Ceux où p < 0.05 : {items}.
 Les p-values ne sont pas corrigées du nombre de tests.""",
         },
         "ingredients_title": {"en": "Ingredients that vary most", "fr": "Ingrédients qui varient le plus"},
