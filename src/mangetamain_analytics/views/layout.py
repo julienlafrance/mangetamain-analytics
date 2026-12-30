@@ -47,6 +47,11 @@ def show(fig: go.Figure) -> None:
     st.plotly_chart(fig, use_container_width=True)
 
 
+def complexity_definition() -> None:
+    """Formula of the complexity score."""
+    st.caption(t("complexity_definition"))
+
+
 def verdict(p_value: float) -> str:
     """Whether a test finds a difference at the 5% level, in words."""
     return t("test_significant" if p_value < SIGNIFICANCE else "test_not_significant")

@@ -76,9 +76,9 @@ TRANSLATIONS = {
         "calorie_range": {"en": "Calorie range", "fr": "Écart de calories"},
         "variables_kept": {"en": "Kept", "fr": "Retenus"},
         "top_displayed": {"en": "Shown", "fr": "Affichés"},
-        "protein_pct_label": {"en": "Protein (%)", "fr": "Protéines (%)"},
-        "fat_pct_label": {"en": "Fat (%)", "fr": "Lipides (%)"},
-        "sat_fat_pct_label": {"en": "Sat. fat (%)", "fr": "Graisses sat. (%)"},
+        "protein_pct_label": {"en": "Protein (% daily value)", "fr": "Protéines (% apport journalier)"},
+        "fat_pct_label": {"en": "Fat (% daily value)", "fr": "Lipides (% apport journalier)"},
+        "sat_fat_pct_label": {"en": "Sat. fat (% daily value)", "fr": "Graisses sat. (% apport journalier)"},
         "nutrients_analyzed": {"en": "Nutrients", "fr": "Nutriments"},
         "significant_differences": {"en": "With p < 0.05", "fr": "Avec p < 0.05"},
         "zscore_axis": {"en": "Z-score<br>(deviation from mean)", "fr": "Z-score<br>(écart à la moyenne)"},
@@ -87,8 +87,8 @@ TRANSLATIONS = {
         "ingredients_short": {"en": "Ingredients", "fr": "Ingrédients"},
         "no_data_available": {"en": "No data available", "fr": "Aucune donnée disponible"},
         "weighted_mean_metric": {"en": "Weighted mean", "fr": "Moyenne pondérée"},
-        "sugar_pct": {"en": "Sugar (%)", "fr": "Sucres (%)"},
-        "carbs_pct": {"en": "Carbs (%)", "fr": "Glucides (%)"},
+        "sugar_pct": {"en": "Sugar (% daily value)", "fr": "Sucres (% apport journalier)"},
+        "carbs_pct": {"en": "Carbs (% daily value)", "fr": "Glucides (% apport journalier)"},
         "mean_calories": {"en": "Mean calories", "fr": "Calories moyennes"},
         "total_recipes": {"en": "Total recipes", "fr": "Total recettes"},
         "recipes": {"en": "Recipes", "fr": "Recettes"},
@@ -96,6 +96,11 @@ TRANSLATIONS = {
         "nutrients": {"en": "Nutrients", "fr": "Nutriments"},
         "test_significant": {"en": "significant difference", "fr": "différence significative"},
         "test_not_significant": {"en": "no significant difference", "fr": "aucune différence significative"},
+        "sodium_pct_label": {"en": "Sodium (% daily value)", "fr": "Sodium (% apport journalier)"},
+        "complexity_definition": {
+            "en": "Complexity score = ln(1 + minutes) + steps + 0.5 × ingredients. The formula is a convention of this project, not a standard measure.",
+            "fr": "Score de complexité = ln(1 + minutes) + étapes + 0,5 × ingrédients. La formule est une convention de ce projet, pas une mesure standard.",
+        },
     },
     "pages": {
         "trends": {"en": "Years", "fr": "Années"},
@@ -140,12 +145,16 @@ La durée est une partie du score de complexité ci-dessous ; les deux autres so
 
 Weighted regressions give the following slopes per year: calories **{calories:+.1f} kcal**, carbs **{carbs:+.2f}**,
 fat **{fat:+.2f}** and protein **{protein:+.2f}** points of daily value. Weighted R² lies between
-{r2_min:.2f} and {r2_max:.2f}; the largest p-value is {p_max:.1e}.""",
+{r2_min:.2f} and {r2_max:.2f}; the largest p-value is {p_max:.1e}.
+
+Median calories change by {calories_median:+.1f} kcal per year: the averages also reflect recipes with extreme values.""",
             "fr": """**Interprétation statistique**
 
 Les régressions pondérées donnent les pentes annuelles suivantes : calories **{calories:+.1f} kcal**, glucides **{carbs:+.2f}**,
 lipides **{fat:+.2f}** et protéines **{protein:+.2f}** points d'apport journalier. Les R² pondérés vont de
-{r2_min:.2f} à {r2_max:.2f} ; la plus grande p-value est {p_max:.1e}.""",
+{r2_min:.2f} à {r2_max:.2f} ; la plus grande p-value est {p_max:.1e}.
+
+Les calories médianes évoluent de {calories_median:+.1f} kcal par an : les moyennes reflètent aussi des recettes aux valeurs extrêmes.""",
         },
         "ingredients_title": {"en": "Ingredients", "fr": "Ingrédients"},
         "ingredients_interpretation": {
@@ -371,14 +380,14 @@ Les recettes postées en **{max_season}** sont les plus caloriques ({max:.0f} kc
         "ingredients_interpretation": {
             "en": """**Statistical interpretation**
 
-Of {total:,} ingredients, **{n}** appear in at least 1% of recipes and vary by at least 0.5pp between seasons.
+Of {total:,} ingredients, **{n}** appear in at least 1% of the recipes of an average season and vary by at least 0.5pp between seasons.
 Among the {n_top} most variable ones shown above, the largest **Chi-squared** p-value is {p_max:.1e}.
 
 Season in which each of them is most frequent:
 {by_season}""",
             "fr": """**Interprétation statistique**
 
-Sur {total:,} ingrédients, **{n}** apparaissent dans au moins 1% des recettes et varient d'au moins 0.5pp entre saisons.
+Sur {total:,} ingrédients, **{n}** apparaissent dans au moins 1% des recettes d'une saison moyenne et varient d'au moins 0.5pp entre saisons.
 Parmi les {n_top} plus variables, affichés ci-dessus, la plus grande p-value du **χ²** est {p_max:.1e}.
 
 Saison où chacun est le plus fréquent :
@@ -388,14 +397,14 @@ Saison où chacun est le plus fréquent :
         "tags_interpretation": {
             "en": """**Statistical interpretation**
 
-Of {total:,} tags, **{n}** appear in at least 1% of recipes and vary by at least 0.5pp between seasons.
+Of {total:,} tags, **{n}** appear in at least 1% of the recipes of an average season and vary by at least 0.5pp between seasons.
 Among the {n_top} most variable ones shown above, the largest **Chi-squared** p-value is {p_max:.1e}.
 
 Season in which each of them is most frequent:
 {by_season}""",
             "fr": """**Interprétation statistique**
 
-Sur {total:,} tags, **{n}** apparaissent dans au moins 1% des recettes et varient d'au moins 0.5pp entre saisons.
+Sur {total:,} tags, **{n}** apparaissent dans au moins 1% des recettes d'une saison moyenne et varient d'au moins 0.5pp entre saisons.
 Parmi les {n_top} plus variables, affichés ci-dessus, la plus grande p-value du **χ²** est {p_max:.1e}.
 
 Saison où chacun est le plus fréquent :
@@ -403,11 +412,11 @@ Saison où chacun est le plus fréquent :
         },
         "season_most_steps": {"en": "{season} (most steps)", "fr": "{season} (+ d'étapes)"},
         "steps_count": {"en": "{count:.1f} steps", "fr": "{count:.1f} étapes"},
-        "season_most_ingredients": {"en": "{season} (most ingredients)", "fr": "{season} (+ varié)"},
-        "season_lightest": {"en": "{season} (lightest)", "fr": "{season} (+ léger)"},
+        "season_most_ingredients": {"en": "{season} (most ingredients)", "fr": "{season} (+ d'ingrédients)"},
+        "season_lightest": {"en": "{season} (fewest calories)", "fr": "{season} (- de calories)"},
         "calories_count": {"en": "{calories:.0f} kcal", "fr": "{calories:.0f} kcal"},
         "season_most_complex": {"en": "{season} (most complex)", "fr": "{season} (+ complexe)"},
-        "season_most_caloric": {"en": "{season} (most caloric)", "fr": "{season} (+ calorique)"},
+        "season_most_caloric": {"en": "{season} (most calories)", "fr": "{season} (+ de calories)"},
         "hover_mean_minutes": {
             "en": "<b>%{x}</b><br>Mean: %{y:.1f} min<extra></extra>",
             "fr": "<b>%{x}</b><br>Moyenne: %{y:.1f} min<extra></extra>",
@@ -431,12 +440,12 @@ Saison où chacun est le plus fréquent :
         "ingredients_analyzed": {"en": "Distinct ingredients", "fr": "Ingrédients distincts"},
         "tags_analyzed": {"en": "Distinct tags", "fr": "Tags distincts"},
         "ingredients_variability": {
-            "en": "The 20 ingredients that vary most between seasons",
-            "fr": "Les 20 ingrédients qui varient le plus entre saisons",
+            "en": "Ingredients that vary most between seasons",
+            "fr": "Ingrédients qui varient le plus entre saisons",
         },
         "tags_variability": {
-            "en": "The 20 tags that vary most between seasons",
-            "fr": "Les 20 tags qui varient le plus entre saisons",
+            "en": "Tags that vary most between seasons",
+            "fr": "Tags qui varient le plus entre saisons",
         },
         "ingredients_axis": {"en": "Ingredient", "fr": "Ingrédient"},
         "tags_axis": {"en": "Tag", "fr": "Tag"},
@@ -495,14 +504,14 @@ Les p-values ne sont pas corrigées du nombre de tests.""",
         "ingredients_interpretation": {
             "en": """**Statistical interpretation**
 
-Kept: ingredients with frequency ≥ 1%, absolute difference ≥ 0.2pp and p < 0.05 (**Chi-squared**), that is **{n}** out of {total:,}.
+Kept: ingredients with frequency ≥ 1% (average of weekdays and weekends), absolute difference ≥ 0.2pp and p < 0.05 (**Chi-squared**), that is **{n}** out of {total:,}.
 
 **More frequent on weekends**: {weekend}. **More frequent on weekdays**: {weekday}.
 
 The largest gap is {max:.2f}pp, and p-values are not corrected for the number of tests.""",
             "fr": """**Interprétation statistique**
 
-Gardés : ingrédients de fréquence ≥ 1%, avec un écart absolu ≥ 0.2pp et p < 0.05 (**χ²**), soit **{n}** sur {total:,}.
+Gardés : ingrédients de fréquence ≥ 1% (moyenne semaine et week-end), avec un écart absolu ≥ 0.2pp et p < 0.05 (**χ²**), soit **{n}** sur {total:,}.
 
 **Plus fréquents le week-end** : {weekend}. **Plus fréquents en semaine** : {weekday}.
 
@@ -512,14 +521,14 @@ Le plus grand écart est de {max:.2f}pp, et les p-values ne sont pas corrigées 
         "tags_interpretation": {
             "en": """**Statistical interpretation**
 
-Kept: tags with frequency ≥ 1%, absolute difference ≥ 0.2pp and p < 0.05 (**Chi-squared**), that is **{n}** out of {total:,}.
+Kept: tags with frequency ≥ 1% (average of weekdays and weekends), absolute difference ≥ 0.2pp and p < 0.05 (**Chi-squared**), that is **{n}** out of {total:,}.
 
 **More frequent on weekends**: {weekend}. **More frequent on weekdays**: {weekday}.
 
 The largest gap is {max:.2f}pp, and p-values are not corrected for the number of tests.""",
             "fr": """**Interprétation statistique**
 
-Gardés : tags de fréquence ≥ 1%, avec un écart absolu ≥ 0.2pp et p < 0.05 (**χ²**), soit **{n}** sur {total:,}.
+Gardés : tags de fréquence ≥ 1% (moyenne semaine et week-end), avec un écart absolu ≥ 0.2pp et p < 0.05 (**χ²**), soit **{n}** sur {total:,}.
 
 **Plus fréquents le week-end** : {weekend}. **Plus fréquents en semaine** : {weekday}.
 
@@ -647,12 +656,12 @@ Les moyennes mensuelles s'en écartent avec un écart-type pondéré de {std_dev
         "ratings_seasonal_interpretation": {
             "en": """**Statistical interpretation**
 
-ANOVA (F = {f_stat:.3f}, p {p_anova}) and Kruskal-Wallis (H = {h_stat:.3f}, p {p_kruskal}): {verdict} between seasons.
+**Kruskal-Wallis test** (H = {h_stat:.3f}, p {p_kruskal}): {verdict} between seasons. ANOVA, for comparison: F = {f_stat:.3f}, p {p_anova}.
 The average goes from {worst_rating:.3f} in **{worst}** to {best_rating:.3f} in **{best}**, a gap of **{gap:.3f} points** on a scale of 5.
 A low p-value says nothing about the size of the gap.""",
             "fr": """**Interprétation statistique**
 
-ANOVA (F = {f_stat:.3f}, p {p_anova}) et Kruskal-Wallis (H = {h_stat:.3f}, p {p_kruskal}) : {verdict} entre saisons.
+**Test de Kruskal-Wallis** (H = {h_stat:.3f}, p {p_kruskal}) : {verdict} entre saisons. ANOVA, pour comparaison : F = {f_stat:.3f}, p {p_anova}.
 La moyenne va de {worst_rating:.3f} en **{worst}** à {best_rating:.3f} en **{best}**, soit **{gap:.3f} point** sur une échelle de 5.
 Une p-value basse ne dit rien de la taille de l'écart.""",
         },
@@ -734,10 +743,6 @@ Nombre de notes par saison : coefficient de variation {cv_volumes:.3f}, et la pl
         "legend_trend_per_year": {
             "en": "Regression ({value:+.4f}/year)",
             "fr": "Régression ({value:+.4f}/an)",
-        },
-        "legend_weighted_corr": {
-            "en": "Weighted regression (ρ={value:.3f})",
-            "fr": "Régression pondérée (ρ={value:.3f})",
         },
         "legend_weighted_mean": {"en": "Mean ({value:.3f})", "fr": "Moyenne ({value:.3f})"},
         "legend_weighted_regression": {"en": "Weighted regression", "fr": "Régression pondérée"},

@@ -8,7 +8,7 @@ from mangetamain_analytics.analysis.statistics import presence_p
 from mangetamain_analytics.analysis.summary import recipes_per_day, summarise, term_counts
 
 SEASONS = ["Winter", "Spring", "Summer", "Autumn"]
-# A term is compared if it appears in 1% of recipes and varies by half a point between seasons.
+# A term is compared if its share, averaged over the four seasons, reaches 1% and varies by half a point.
 MIN_SHARE, MIN_RANGE = 1.0, 0.5
 
 

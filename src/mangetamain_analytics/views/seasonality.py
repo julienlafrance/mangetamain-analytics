@@ -13,6 +13,7 @@ from mangetamain_analytics.data.cached_loaders import get_recipes_clean
 from mangetamain_analytics.utils.formatting import format_p, format_rate
 from mangetamain_analytics.utils.i18n_helper import t
 from mangetamain_analytics.views.layout import (
+    complexity_definition,
     conclusion,
     metric_row,
     page_header,
@@ -102,6 +103,7 @@ def duration(recipes: pl.DataFrame, seasons: pl.DataFrame) -> None:
 
 def complexity(recipes: pl.DataFrame, seasons: pl.DataFrame) -> None:
     """Complexity score, steps and ingredients by season."""
+    complexity_definition()
     highest, lowest = extremes(seasons, "complexity_score")
     steps, _ = extremes(seasons, "n_steps")
     ingredients, _ = extremes(seasons, "n_ingredients")
@@ -159,7 +161,7 @@ def nutrition(recipes: pl.DataFrame, seasons: pl.DataFrame) -> None:
         "calories": "Calories",
         "total_fat_pct": t("fat_pct_label"),
         "sugar_pct": t("sugar_pct"),
-        "sodium_pct": "Sodium (%)",
+        "sodium_pct": t("sodium_pct_label"),
         "protein_pct": t("protein_pct_label"),
         "sat_fat_pct": t("sat_fat_pct_label"),
     }

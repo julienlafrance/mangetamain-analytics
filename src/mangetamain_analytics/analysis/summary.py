@@ -76,7 +76,7 @@ def term_counts(recipes: pl.DataFrame, column: str, by: str, groups: list) -> tu
     Returns the counts (``term`` and one column named after each group) and the group sizes.
     """
     counts = (
-        recipes.select(by, pl.col(column).alias("term"))
+        recipes.select(by, pl.col(column).list.unique().alias("term"))
         .explode("term")
         .group_by("term")
         .agg((pl.col(by) == group).sum().alias(str(group)) for group in groups)

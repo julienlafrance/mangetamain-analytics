@@ -8,7 +8,7 @@ from scipy import stats
 from mangetamain_analytics.analysis.statistics import SIGNIFICANCE, presence_p
 from mangetamain_analytics.analysis.summary import even_rate_p, recipes_per_day, term_counts
 
-# A term is compared if it appears in 1% of recipes and differs by 0.2 points.
+# A term is compared if its share, averaged over weekdays and weekends, reaches 1% and differs by 0.2 points.
 MIN_SHARE, MIN_GAP = 1.0, 0.2
 
 

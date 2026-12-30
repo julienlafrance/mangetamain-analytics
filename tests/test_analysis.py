@@ -10,7 +10,7 @@ import pytest
 
 import mangetamain_analytics
 from mangetamain_analytics.analysis import ratings, seasons, statistics, trends, weekend
-from mangetamain_analytics.analysis.summary import MEASURES, summarise
+from mangetamain_analytics.analysis.summary import MEASURES, summarise, term_counts
 from mangetamain_analytics.data.features import add_calendar_features
 
 
@@ -208,6 +208,12 @@ def test_term_gaps_keep_frequent_and_significant_terms():
     result = weekend.term_gaps(table, "tags")
     assert result.distinct == 3
     assert result.kept.select("term", "weekday", "weekend", "gap").rows() == [("brunch", 5.0, 30.0, 25.0)]
+
+
+def test_a_term_repeated_in_a_recipe_counts_once():
+    table = pl.DataFrame({"is_weekend": [0, 1], "tags": [["easy", "easy"], ["easy"]]})
+    counts, totals = term_counts(table, "tags", "is_weekend", [0, 1])
+    assert (counts.rows(), totals) == ([("easy", 1, 1)], [1, 1])
 
 
 def test_largest_gaps_of_both_signs():

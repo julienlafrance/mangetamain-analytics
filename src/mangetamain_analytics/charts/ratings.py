@@ -168,7 +168,7 @@ def distribution(months: pl.DataFrame, monthly: MonthlyStatistics) -> go.Figure:
 
     shares = monthly.shares
     colorbar = {"title": {"text": "Volume"}, "x": 1.0, "len": 0.25, "y": 0.12}
-    name = t("legend_weighted_corr", category="ratings").format(value=monthly.volume_correlation)
+    name = t("legend_weighted_regression", category="ratings")
     fitted = monthly.volume_effect.fitted
     add(
         fig,

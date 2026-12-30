@@ -12,6 +12,7 @@ from mangetamain_analytics.data.cached_loaders import get_recipes_clean
 from mangetamain_analytics.utils.formatting import format_p, format_rate
 from mangetamain_analytics.utils.i18n_helper import t
 from mangetamain_analytics.views.layout import (
+    complexity_definition,
     conclusion,
     metric_row,
     page_header,
@@ -86,6 +87,7 @@ def duration(recipes: pl.DataFrame, periods: pl.DataFrame) -> None:
 
 def complexity(recipes: pl.DataFrame, periods: pl.DataFrame) -> None:
     """Complexity score, steps and ingredients."""
+    complexity_definition()
     result = analysis.compare(recipes, "complexity_score")
     metric_row(
         (t("complexity_weekday", category="weekend"), f"{result.weekday:.2f}"),
@@ -105,7 +107,7 @@ def nutrition(recipes: pl.DataFrame) -> None:
         t("fat_pct_label"): "total_fat_pct",
         t("sat_fat_pct_label"): "sat_fat_pct",
         t("sugar_pct"): "sugar_pct",
-        "Sodium (%)": "sodium_pct",
+        t("sodium_pct_label"): "sodium_pct",
     }
     results = {label: analysis.compare(recipes, measure) for label, measure in nutrients.items()}
     significant = {label: result for label, result in results.items() if result.significant}
@@ -138,7 +140,7 @@ def terms(recipes: pl.DataFrame, column: str) -> None:
         (t("share_kept", category="weekend"), f"{kept / result.distinct * 100:.1f}%"),
     )
     if not kept:
-        st.warning(f"{t(f'no_{column}_pass', category='weekend')}")
+        st.warning(t(f"no_{column}_pass", category="weekend"))
         return
 
     show(charts.term_gaps(result, column))

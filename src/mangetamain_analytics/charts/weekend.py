@@ -50,7 +50,6 @@ def daily_volume(volume: DailyVolume, days: pl.DataFrame) -> go.Figure:
         row=1,
         col=2,
     )
-    colors = [DEEP_ORANGE if gap > 0 else ORANGE for gap in days["gap_pct"]]
     text = [f"{gap:+.1f}%" for gap in days["gap_pct"]]
     gap_label = t("deviation_pct", category="weekend")
     add(fig, 1, 3, bar(days["label"], days["gap_pct"], colors, text, 11, name=gap_label))

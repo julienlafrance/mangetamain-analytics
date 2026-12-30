@@ -13,6 +13,7 @@ from mangetamain_analytics.data.cached_loaders import get_recipes_clean
 from mangetamain_analytics.utils.formatting import format_p
 from mangetamain_analytics.utils.i18n_helper import t
 from mangetamain_analytics.views.layout import (
+    complexity_definition,
     conclusion,
     metric_row,
     page_header,
@@ -186,6 +187,7 @@ def duration(recipes: pl.DataFrame) -> None:
 
 def complexity(years: pl.DataFrame) -> None:
     """Complexity score, steps and ingredients per year."""
+    complexity_definition()
     count = t("number_of_ingredients")
     panels = [
         ("complexity_score", t("complexity_score_label"), t("complexity_score_label"), ORANGE),
@@ -216,11 +218,13 @@ def nutrition(years: pl.DataFrame) -> None:
         ("protein_pct", t("protein_pct_label"), t("protein_pct_label"), BLUE),
     ]
     fits = analysis.yearly_regressions(years, [measure for measure, *_ in panels])
+    median = analysis.yearly_regressions(years, ["calories_median"])["calories_median"]
     show(charts.regression_grid(years, panels, fits, (2, 2), CYAN, height=800))
 
     conclusion(
         t("nutrition_interpretation", category="trends").format(
             calories=fits["calories"].slope,
+            calories_median=median.slope,
             carbs=fits["carb_pct"].slope,
             fat=fits["total_fat_pct"].slope,
             protein=fits["protein_pct"].slope,
