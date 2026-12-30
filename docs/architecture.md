@@ -21,7 +21,7 @@ Real and synthetic data follow the same path: only the raw files differ.
 | `analysis/` | Computations: a table in, a table or a small result object out. No Streamlit, no Plotly |
 | `charts/` | Figures: results of `analysis` in, Plotly figures out. No Streamlit, no data access |
 | `views/` | One module per page: metrics, figures and conclusions, in reading order. No test and no regression |
-| `views/layout.py` | Elements shared by the pages; hides the conclusions when the data is synthetic |
+| `views/layout.py` | Elements shared by the pages |
 | `i18n/translations.py` | Interface texts, in English and French |
 | `findings.py` | Writes the published figures, with the functions of `analysis` |
 | `main.py` | Sidebar, page selection, error messages |

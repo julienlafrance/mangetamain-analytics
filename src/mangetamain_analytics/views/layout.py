@@ -53,8 +53,5 @@ def verdict(p_value: float) -> str:
 
 
 def conclusion(text: str) -> None:
-    """Show a conclusion, except on the synthetic sample where it would be meaningless."""
-    if is_synthetic():
-        st.caption(t("conclusion_hidden"))
-    else:
-        st.info(text)
+    """Show a conclusion: a template filled from the displayed data, real or synthetic."""
+    st.info(text)

@@ -18,10 +18,6 @@ TRANSLATIONS = {
             "en": "Data could not be loaded. {error}",
             "fr": "Les données n'ont pas pu être chargées. {error}",
         },
-        "conclusion_hidden": {
-            "en": "Written conclusion hidden: it only applies to the real data.",
-            "fr": "Conclusion rédigée masquée : elle ne vaut que pour les vraies données.",
-        },
         "version": {"en": "Version", "fr": "Version"},
         "documentation": {"en": "Documentation", "fr": "Documentation"},
         "analyses_section": {"en": "ANALYSES", "fr": "ANALYSES"},

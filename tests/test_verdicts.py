@@ -1,8 +1,6 @@
 """The verdicts of the conclusions follow the data: tests recomputed here, and the year range."""
 
-import json
 import os
-import shutil
 from pathlib import Path
 from unittest import mock
 
@@ -17,19 +15,9 @@ from mangetamain_analytics.data import config
 DIFFERENCE, NO_DIFFERENCE = "significant difference", "no significant difference"
 
 
-def as_real(folder: Path, target: Path) -> Path:
-    """Copy of a prepared sample without its "synthetic" flag, so that the conclusions are shown."""
-    target.mkdir()
-    for name in (config.PREPARED_RECIPES, config.PREPARED_RATINGS):
-        shutil.copy(folder / name, target)
-    (target / config.MANIFEST).write_text(json.dumps({"synthetic": False}), encoding="utf-8")
-    return target
-
-
 @pytest.fixture(scope="module")
-def shown_as_real(with_effects, without_effects, tmp_path_factory) -> list[Path]:
-    root = tmp_path_factory.mktemp("real")
-    return [as_real(with_effects, root / "effects"), as_real(without_effects, root / "control")]
+def samples(with_effects, without_effects) -> list[Path]:
+    return [with_effects, without_effects]
 
 
 def conclusions(folder: Path, page: str) -> list[str]:
@@ -50,9 +38,9 @@ def p_values(folder: Path) -> dict[tuple[str, int], float]:
     }
 
 
-def test_verdict_follows_the_p_value(shown_as_real):
+def test_verdict_follows_the_p_value(samples):
     seen = set()
-    for folder in shown_as_real:
+    for folder in samples:
         for (page, rank), p_value in p_values(folder).items():
             text = conclusions(folder, page)[rank]
             assert (NO_DIFFERENCE in text) == (p_value >= 0.05), (page, rank, p_value)
@@ -61,9 +49,9 @@ def test_verdict_follows_the_p_value(shown_as_real):
     assert seen == {True, False}  # guard: both verdicts were tested
 
 
-def test_posting_rate_verdict(shown_as_real):
+def test_posting_rate_verdict(samples):
     """Weekday and season effects are written into the first sample, and absent from the second."""
-    effects, control = shown_as_real
+    effects, control = samples
     for page in ("weekend", "seasonality"):
         assert NO_DIFFERENCE not in conclusions(effects, page)[0]
         assert NO_DIFFERENCE in conclusions(control, page)[0]
@@ -80,11 +68,11 @@ def move_sliders(folder: Path, years: tuple[int, int]) -> AppTest:
         return app.run()
 
 
-def test_conclusion_follows_the_year_range(shown_as_real):
+def test_conclusion_follows_the_year_range(samples):
     """Regression: with a range ending at the peak, the text still said "then falls sharply"."""
-    recipes = pl.read_parquet(shown_as_real[0] / config.PREPARED_RECIPES)
+    recipes = pl.read_parquet(samples[0] / config.PREPARED_RECIPES)
     counts = dict(recipes["year"].value_counts().iter_rows())
-    app = move_sliders(shown_as_real[0], (2003, 2009))
+    app = move_sliders(samples[0], (2003, 2009))
     peak = max(range(2003, 2010), key=counts.get)
     text = next(i.value for i in app.main.info if "posted recipes goes" in i.value)
     assert f"From 2003 to 2009, the number of posted recipes goes from {counts[2003]:,} to" in text
@@ -92,9 +80,9 @@ def test_conclusion_follows_the_year_range(shown_as_real):
 
 
 @pytest.mark.parametrize("years", [(2007, 2007), (2006, 2007), (2005, 2007)])
-def test_short_year_range_is_refused(shown_as_real, years):
+def test_short_year_range_is_refused(samples, years):
     """Regression: one year raised an exception, and two gave a perfect fit with no p-value."""
-    app = move_sliders(shown_as_real[0], years)
+    app = move_sliders(samples[0], years)
     assert [e.value for e in app.exception] == []
     assert sum("at least 5 years" in w.value for w in app.main.warning) == 2
     assert not any("nan " in i.value or "posted recipes goes" in i.value for i in app.main.info)

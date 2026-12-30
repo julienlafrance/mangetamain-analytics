@@ -43,17 +43,16 @@ def test_no_translation_key_on_screen(with_effects, page, language):
 
 
 @pytest.mark.parametrize("page", PAGES)
-def test_synthetic_data_is_flagged_and_conclusions_hidden(with_effects, page):
+def test_synthetic_data_is_flagged(with_effects, page):
     app = open_page(with_effects, page)
     assert any("Synthetic data" in a.value for a in app.main.warning)
     assert any("Synthetic data" in block.proto.body for block in app.sidebar.get("html"))
-    assert not any("Statistical interpretation" in m.value for m in (*app.main.info, *app.main.markdown))
-    assert any("Written conclusion hidden" in c.value for c in app.main.caption)
+    assert any("Statistical interpretation" in i.value for i in app.main.info)
 
 
 @pytest.mark.parametrize("page", PAGES)
-def test_conclusions_are_visible_on_real_data(with_effects, tmp_path, page):
-    """Counter-check: without the "synthetic" flag, no banner, and the conclusions are back."""
+def test_no_banner_on_real_data(with_effects, tmp_path, page):
+    """Counter-check: without the "synthetic" flag, no banner and the same conclusions."""
     for name in (config.PREPARED_RECIPES, config.PREPARED_RATINGS):
         shutil.copy(with_effects / name, tmp_path)
     (tmp_path / config.MANIFEST).write_text(json.dumps({"synthetic": False}), encoding="utf-8")
