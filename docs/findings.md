@@ -1,6 +1,6 @@
 # Findings on the full dataset
 
-*Generated on 2026-12-29 by `make findings DATA_DIR=<folder>`. Do not edit by hand.*
+*Generated on 2026-12-30 by `make findings DATA_DIR=<folder>`. Do not edit by hand.*
 
 Sources (SHA-256, first 12 characters): `RAW_recipes.csv` `6a8136d1da9e`, `interactions_train.csv` `86f0423d9f7b`.
 The cleaning rules are in [data-preparation.md](data-preparation.md).
@@ -13,7 +13,7 @@ The cleaning rules are in [data-preparation.md](data-preparation.md).
 
 The peak year is **2007** with 29,790 recipes; 2018 has 134.
 
-On average **33.2 recipes per weekday** against **16.2 per weekend day**, that is -51% on weekends (or +105% on weekdays).
+On average **33.2 recipes per weekday** against **16.2 per weekend day**, that is -51% on weekends.
 Chi-squared goodness-of-fit test against the calendar: p < 0.001.
 The averages count every calendar day of the period, including days without any recipe.
 

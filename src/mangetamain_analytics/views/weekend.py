@@ -61,7 +61,6 @@ def volume(recipes: pl.DataFrame) -> None:
             weekday=format_rate(result.weekday),
             weekend=format_rate(result.weekend),
             gap=result.gap_pct,
-            inverse_gap=result.inverse_gap_pct,
             busiest_day=busiest["label"],
             max_gap=busiest["gap_pct"],
             quietest_day=quietest["label"],

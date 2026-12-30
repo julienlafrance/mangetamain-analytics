@@ -70,8 +70,10 @@ def test_conclusion_is_computed_from_the_data(with_effects, tmp_path):
     shown, text = metrics(app), app.main.info[0].value
     assert f"**{shown['Weekday (recipes/day)']} recipes per weekday**" in text
     assert f"**{shown['Weekend (recipes/day)']} per weekend day**" in text
-    gap = re.search(r"([+-]\d+)% on weekdays", text)[1]
-    assert float(gap) == pytest.approx(float(shown["Difference"].rstrip("%")), abs=0.55)  # both rounded
+    gap = re.search(r"that is ([+-]\d+)%", text)[1]
+    assert float(gap) == pytest.approx(
+        float(shown["Weekend against weekday"].rstrip("%")), abs=0.55
+    )  # both rounded
 
 
 def test_every_menu_click_counts(with_effects):

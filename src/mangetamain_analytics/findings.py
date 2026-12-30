@@ -165,7 +165,7 @@ The peak year is **{peak["year"]}** with {peak["recipes"]:,} recipes; {last["yea
 
 On average **{format_rate(volume.weekday)} recipes per weekday** against \
 **{format_rate(volume.weekend)} per weekend day**, that is \
-{volume.inverse_gap_pct:+.0f}% on weekends (or {volume.gap_pct:+.0f}% on weekdays).
+{volume.gap_pct:+.0f}% on weekends.
 Chi-squared goodness-of-fit test against the calendar: p {format_p(volume.p_value)}.
 The averages count every calendar day of the period, including days without any recipe.
 
@@ -249,7 +249,7 @@ def original_section(recipes: pl.DataFrame, weighted_mean: str) -> str:
             "28,351 recipes per weekday, 29,156 per weekend day",
             f"{format_rate(volume.weekday)} and {format_rate(volume.weekend)} per calendar day",
         ],
-        ['"+51% more on weekdays"', f"{volume.gap_pct:+.0f}% on weekdays"],
+        ['"+51% more on weekdays"', f"{(volume.weekday / volume.weekend - 1) * 100:+.0f}% on weekdays"],
         [
             "Duration 42.5 min on weekdays, 42.4 on weekends",
             f"{durations.weekday:.2f} and {durations.weekend:.2f}",

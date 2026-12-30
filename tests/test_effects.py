@@ -50,7 +50,7 @@ def test_volume_per_day_matches_a_recount_of_the_csv(with_effects):
     shown = metrics(app)
     assert number(shown["Weekday (recipes/day)"]) == pytest.approx(weekday, abs=0.0051)
     assert number(shown["Weekend (recipes/day)"]) == pytest.approx(weekend, abs=0.0051)
-    assert number(shown["Difference"]) == pytest.approx((weekday / weekend - 1) * 100, abs=0.05)
+    assert number(shown["Weekend against weekday"]) == pytest.approx((weekend / weekday - 1) * 100, abs=0.05)
 
 
 def test_gap_of_each_day(with_effects, without_effects):

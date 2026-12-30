@@ -178,7 +178,7 @@ def test_daily_volume_divides_by_the_calendar():
     result = weekend.daily_volume(recipes)
     # 40 recipes over 8 weekdays; 4 over 4 weekend days, three of which have none; 44 over 12 days.
     assert (result.weekday, result.weekend, result.mean) == pytest.approx((5, 1, 44 / 12))
-    assert (result.gap_pct, result.inverse_gap_pct) == pytest.approx((400, -80))
+    assert result.gap_pct == pytest.approx(-80)
     # Two Mondays (8 and 15) for 20 recipes, two Tuesdays (9 and 16) for 10, one Wednesday without any.
     assert result.days["days"].to_list() == [2, 2, 1, 1, 2, 2, 2]
     assert result.days["per_day"].to_list() == [10, 5, 0, 0, 5, 2, 0]

@@ -60,7 +60,7 @@ TRANSLATIONS = {
         "axis_minutes": {"en": "Minutes", "fr": "Minutes"},
         "axis_season": {"en": "Season", "fr": "Saison"},
         "axis_year": {"en": "Year", "fr": "Année"},
-        "difference": {"en": "Difference", "fr": "Différence"},
+        "difference": {"en": "Weekend against weekday", "fr": "Week-end face à la semaine"},
         "duration_by_period": {"en": "Average, median and quartiles", "fr": "Moyenne, médiane et quartiles"},
         "duration_boxplot": {"en": "Distribution (box plot)", "fr": "Distribution (boxplot)"},
         "recipes_per_season_title": {"en": "Recipes per calendar day", "fr": "Recettes par jour calendaire"},
@@ -452,13 +452,13 @@ Saison où chacun est le plus fréquent :
             "en": """**Statistical interpretation**
 
 **Chi-squared goodness-of-fit test** against the number of weekdays and weekend days in the calendar: {verdict} (p {p}).
-On average, **{weekday} recipes per weekday** against **{weekend} per weekend day**: {gap:+.0f}% on weekdays, or {inverse_gap:+.0f}% on weekends.
+On average, **{weekday} recipes per weekday** against **{weekend} per weekend day**, that is {gap:+.0f}%.
 
 **{busiest_day}** is the most active day ({max_gap:+.1f}% from the average day) and **{quietest_day}** the least active ({min_gap:+.1f}%).""",
             "fr": """**Interprétation statistique**
 
 **Test du χ² d'ajustement** au nombre de jours de semaine et de week-end du calendrier : {verdict} (p {p}).
-En moyenne, **{weekday} recettes par jour de semaine** contre **{weekend} par jour de week-end** : {gap:+.0f}% en semaine, soit {inverse_gap:+.0f}% le week-end.
+En moyenne, **{weekday} recettes par jour de semaine** contre **{weekend} par jour de week-end**, soit {gap:+.0f}%.
 
 **{busiest_day}** est le jour le plus actif ({max_gap:+.1f}% par rapport au jour moyen) et **{quietest_day}** le moins actif ({min_gap:+.1f}%).""",
         },

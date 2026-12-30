@@ -27,12 +27,7 @@ class DailyVolume:
 
     @property
     def gap_pct(self) -> float:
-        """Weekday volume relative to weekend volume."""
-        return (self.weekday / self.weekend - 1) * 100
-
-    @property
-    def inverse_gap_pct(self) -> float:
-        """Weekend volume relative to weekday volume."""
+        """Weekend rate relative to the weekday rate, as in ``Comparison``."""
         return (self.weekend / self.weekday - 1) * 100
 
 
