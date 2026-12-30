@@ -494,11 +494,11 @@ En moyenne, **{weekday} recettes par jour de semaine** contre **{weekend} par jo
             "en": """**Statistical interpretation**
 
 **Welch's t-tests** on six nutrients. Those with p < 0.05: {items}.
-The p-values are not corrected for the number of tests; `docs/findings.md` also gives corrected ones.""",
+The p-values are not corrected for the number of tests.""",
             "fr": """**Interprétation statistique**
 
 **Tests t de Welch** sur six nutriments. Ceux où p < 0.05 : {items}.
-Les p-values ne sont pas corrigées du nombre de tests ; `docs/findings.md` en donne aussi des corrigées.""",
+Les p-values ne sont pas corrigées du nombre de tests.""",
         },
         "ingredients_title": {"en": "Ingredients that vary most", "fr": "Ingrédients qui varient le plus"},
         "ingredients_interpretation": {
