@@ -45,7 +45,7 @@ def test_readme_full_figures_are_in_the_findings():
 def test_readme_statements_hold_in_the_findings():
     section = FINDINGS.split("## Weekdays against weekends")[1].split("Largest")[0]
     p_values = dict(re.findall(r"^\| (.+?) \|.*\| (\d[\d.e-]*) \|$", section, flags=re.M))
-    assert len(p_values) == 8
+    assert len(p_values) == 11
     assert [m for m, p in p_values.items() if float(p) < 0.05] == ["Protein (% daily value)"]
     slopes = dict(re.findall(r"^\| (Steps|Ingredients) \| ([+-][\d.]+) \|", FINDINGS, flags=re.M))
     assert all(float(slope) > 0 for slope in slopes.values())

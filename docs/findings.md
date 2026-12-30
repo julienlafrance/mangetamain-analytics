@@ -9,6 +9,13 @@ The cleaning rules are in [data-preparation.md](data-preparation.md).
 
 231,637 raw recipes, 200,066 kept, posted between 1999-08-06 and 2018-12-04.
 
+| Reason for removal | Recipes |
+| --- | --- |
+| Repeated identifier | 0 |
+| Preparation time outside 1 to 180 minutes | 18,482 |
+| Outside 2 to 24 steps or 3 to 17 ingredients | 13,088 |
+| No name, date, calories or ingredients | 1 |
+
 ## When recipes are posted
 
 The peak year is **2007** with 29,790 recipes; 2018 has 134.
@@ -51,10 +58,17 @@ Years are treated as independent, so these p-values are optimistic.
 | Carbs (% daily value) | -0.55 | 1.3e-04 | 0.56 |
 | Fat (% daily value) | -0.98 | 6.2e-04 | 0.49 |
 | Protein (% daily value) | -0.37 | 0.003 | 0.39 |
+| Saturated fat (% daily value) | -1.53 | 9.6e-05 | 0.58 |
+| Sugar (% daily value) | -4.64 | 4.0e-05 | 0.62 |
+| Sodium (% daily value) | -0.16 | 0.758 | 0.01 |
 | Median preparation time (min) | -0.26 | 0.033 | 0.23 |
+| Median calories (kcal) | -2.0 | 0.010 | 0.32 |
+| Median carbs (% daily value) | -0.12 | 0.001 | 0.45 |
 
-The complexity score is ln(1 + minutes) + steps + 0.5 × ingredients, so preparation time is only one of its
-three parts.
+The cleaning keeps extreme values, which weigh on the averages: up to 434,360 kcal,
+for a median of 304. Medians are less sensitive to them.
+
+The complexity score is ln(1 + minutes) + steps + 0.5 × ingredients, a convention of this project.
 
 ## Weekdays against weekends
 
@@ -68,9 +82,12 @@ three parts.
 | Carbs (% daily value) | 15.15 | 14.63 | -3.42% | 0.320 |
 | Fat (% daily value) | 34.79 | 34.17 | -1.77% | 0.178 |
 | Protein (% daily value) | 32.65 | 31.67 | -3.01% | 0.001 |
+| Saturated fat (% daily value) | 43.93 | 43.40 | -1.21% | 0.339 |
+| Sugar (% daily value) | 82.27 | 77.59 | -5.68% | 0.361 |
+| Sodium (% daily value) | 27.58 | 27.75 | +0.61% | 0.811 |
 
-Largest frequency gaps, among terms found in at least 1% of recipes and with p < 0.05
-(Chi-squared): ingredient `ground cinnamon` (+0.35 points on weekends)
+Largest frequency gaps, among terms found in at least 1% of recipes (average of weekdays and weekends)
+and with p < 0.05 (Chi-squared): ingredient `ground cinnamon` (+0.35 points on weekends)
 and tag `main-dish` (-1.12 points).
 
 ## Ratings
@@ -114,4 +131,7 @@ interval allow for it up to 12 months apart (Newey-West).
 
 - The first and last years are incomplete: 1,121 recipes in 1999, 134 in 2018.
 - The posting date is not the cooking date.
+- The tests treat recipes as independent, but 40% of them come from 1% of the 25,664
+  contributors, and 49% were posted on the same day as another by the same person.
+  The p-values are approximate.
 - Many tests are run without correcting for their number: an isolated p-value close to 0.05 proves little.

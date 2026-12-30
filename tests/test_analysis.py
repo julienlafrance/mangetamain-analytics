@@ -10,7 +10,7 @@ import pytest
 
 import mangetamain_analytics
 from mangetamain_analytics.analysis import ratings, seasons, statistics, trends, weekend
-from mangetamain_analytics.analysis.summary import MEASURES, summarise, term_counts
+from mangetamain_analytics.analysis.summary import MEASURES, contributor_concentration, summarise, term_counts
 from mangetamain_analytics.data.features import add_calendar_features
 
 
@@ -100,6 +100,13 @@ def test_summary_by_year():
     assert table["minutes"].to_list() == [30, 7]
     assert table["minutes_median"].to_list() == [20, 7]
     assert table["minutes_std"][0] == pytest.approx(math.sqrt(700))
+
+
+def test_contributor_concentration():
+    # Five recipes by three people; the first posts two on 1 January and one on the 2nd.
+    days = [dt.date(2007, 1, day) for day in (1, 1, 2, 1, 1)]
+    table = pl.DataFrame({"contributor_id": [1, 1, 1, 2, 3], "submitted": days})
+    assert contributor_concentration(table) == (3, 60, 40)
 
 
 def test_yearly_regression_is_weighted_by_the_number_of_recipes():

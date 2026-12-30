@@ -1,4 +1,4 @@
-"""Writes ``docs/findings.md`` from the prepared data, so that no figure is typed by hand.
+"""Writes ``docs/findings.md`` from the prepared data. Only those quoted from the 2025 version are typed.
 
 Usage:
     DATA_DIR=folder python -m mangetamain_analytics.findings [--output docs/findings.md]
@@ -15,7 +15,7 @@ import polars as pl
 from mangetamain_analytics.analysis import ratings as rating_analysis
 from mangetamain_analytics.analysis import seasons, trends, weekend
 from mangetamain_analytics.analysis.statistics import SIGNIFICANCE, Regression, kruskal_p
-from mangetamain_analytics.analysis.summary import even_rate_p, summarise
+from mangetamain_analytics.analysis.summary import contributor_concentration, even_rate_p, summarise
 from mangetamain_analytics.data import config, loaders
 from mangetamain_analytics.data.preparation import clean_and_enrich_interactions, read_raw_interactions
 from mangetamain_analytics.utils.formatting import format_p, format_rate
@@ -41,6 +41,14 @@ MEASURES = {
     "carb_pct": ("Carbs (% daily value)", 2),
     "total_fat_pct": ("Fat (% daily value)", 2),
     "protein_pct": ("Protein (% daily value)", 2),
+    "sat_fat_pct": ("Saturated fat (% daily value)", 2),
+    "sugar_pct": ("Sugar (% daily value)", 2),
+    "sodium_pct": ("Sodium (% daily value)", 2),
+}
+MEDIANS = {
+    "minutes_median": ("Median preparation time (min)", 2),
+    "calories_median": ("Median calories (kcal)", 1),
+    "carb_pct_median": ("Median carbs (% daily value)", 2),
 }
 
 
@@ -100,7 +108,8 @@ def render(folder: Path) -> str:
     """The whole document."""
     recipes, ratings = loaders.load_recipes_clean(folder), loaders.load_clean_interactions(folder)
     manifest = loaders.load_manifest(folder)
-    files = {f"`{manifest['rating_source']}` (default)": rating_column(ratings)}
+    source = manifest["rating_source"]
+    files = {f"`{source}`" + (" (default)" if source == config.RAW_RATINGS else ""): rating_column(ratings)}
     found = [trend_text(ratings)]
     if (folder / FULL_RATINGS).is_file() and manifest["rating_source"] != FULL_RATINGS:
         full = clean_and_enrich_interactions(read_raw_interactions(folder / FULL_RATINGS))
@@ -124,6 +133,17 @@ def header_section(recipes: pl.DataFrame, manifest: dict) -> str:
     title = "Findings on the synthetic sample" if manifest["synthetic"] else "Findings on the full dataset"
     sources = ", ".join(f"`{file}` `{digest[:12]}`" for file, digest in manifest["sources"].items())
     first, last = recipes["submitted"].min(), recipes["submitted"].max()
+    cleaning = manifest["recipes"]
+    steps, ingredients = (cleaning["thresholds"][c] for c in ("n_steps", "n_ingredients"))
+    removed = {
+        "Repeated identifier": cleaning["duplicates_removed"],
+        "Preparation time outside 1 to 180 minutes": cleaning["minutes_out_of_bounds_removed"],
+        f"Outside {steps['min']} to {steps['max']} steps or {ingredients['min']} to {ingredients['max']} "
+        "ingredients": cleaning["steps_or_ingredients_out_of_bounds_removed"],
+    }
+    removed["No name, date, calories or ingredients"] = (
+        cleaning["raw_rows"] - cleaning["rows_kept"] - sum(removed.values())
+    )
     return f"""# {title}
 
 *Generated on {datetime.now(UTC).date()} by `make findings DATA_DIR=<folder>`. Do not edit by hand.*
@@ -134,6 +154,8 @@ The cleaning rules are in [data-preparation.md](data-preparation.md).
 ## Recipes kept
 
 {manifest["recipes"]["raw_rows"]:,} raw recipes, {recipes.height:,} kept, posted between {first} and {last}.
+
+{table(["Reason for removal", "Recipes"], [[reason, f"{count:,}"] for reason, count in removed.items()])}
 """
 
 
@@ -179,7 +201,7 @@ Same test for the four seasons: p {format_p(even_rate_p(by_season))}.
 
 def years_section(recipes: pl.DataFrame) -> str:
     """Yearly regressions."""
-    labels = {**MEASURES, "minutes_median": ("Median preparation time (min)", 2)}
+    labels = MEASURES | MEDIANS
     fits = trends.yearly_regressions(summarise(recipes, "year"), list(labels))
     rows = [
         [label, f"{fits[m].slope:+.{digits}f}", p_text(fits[m].p_value), f"{fits[m].r2:.2f}"]
@@ -192,8 +214,10 @@ Years are treated as independent, so these p-values are optimistic.
 
 {table(["Measure", "Slope per year", "p-value", "Weighted R²"], rows)}
 
-The complexity score is ln(1 + minutes) + steps + 0.5 × ingredients, so preparation time is only one of its
-three parts.
+The cleaning keeps extreme values, which weigh on the averages: up to {recipes["calories"].max():,.0f} kcal,
+for a median of {recipes["calories"].median():.0f}. Medians are less sensitive to them.
+
+The complexity score is ln(1 + minutes) + steps + 0.5 × ingredients, a convention of this project.
 """
 
 
@@ -210,8 +234,8 @@ def weekend_section(recipes: pl.DataFrame) -> str:
 
 {table(["Measure", "Weekday", "Weekend", "Gap", "p-value (t-test)"], rows)}
 
-Largest frequency gaps, among terms found in at least 1% of recipes and with p < 0.05
-(Chi-squared): ingredient `{ingredient}` ({ingredient_gap:+.2f} points on weekends)
+Largest frequency gaps, among terms found in at least 1% of recipes (average of weekdays and weekends)
+and with p < 0.05 (Chi-squared): ingredient `{ingredient}` ({ingredient_gap:+.2f} points on weekends)
 and tag `{tag}` ({tag_gap:+.2f} points).
 """
 
@@ -278,11 +302,15 @@ def limits_section(recipes: pl.DataFrame) -> str:
     """What the figures do not show."""
     years = summarise(recipes, "year")
     first, last = years.row(0, named=True), years.row(-1, named=True)
+    contributors, top, same_day = contributor_concentration(recipes)
     return f"""## What these figures do not show
 
 - The first and last years are incomplete: {first["recipes"]:,} recipes in {first["year"]}, \
 {last["recipes"]:,} in {last["year"]}.
 - The posting date is not the cooking date.
+- The tests treat recipes as independent, but {top:.0f}% of them come from 1% of the {contributors:,}
+  contributors, and {same_day:.0f}% were posted on the same day as another by the same person.
+  The p-values are approximate.
 - Many tests are run without correcting for their number: an isolated p-value close to 0.05 proves little.
 """
 

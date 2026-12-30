@@ -40,6 +40,18 @@ def summarise(recipes: pl.DataFrame, by: str, low: float = 0.25, high: float = 0
     )
 
 
+def contributor_concentration(recipes: pl.DataFrame) -> tuple[int, float, float]:
+    """Number of contributors, and how far recipes are from independent of each other, in % of the recipes.
+
+    The two shares are that of the most active 1% of contributors, and that of the recipes posted on the
+    same day as another one by the same person.
+    """
+    counts = recipes["contributor_id"].value_counts(sort=True)["count"]
+    top = counts.head(max(1, len(counts) // 100)).sum()
+    batches = recipes.group_by("contributor_id", "submitted").len()["len"]
+    return len(counts), top / recipes.height * 100, batches.filter(batches > 1).sum() / recipes.height * 100
+
+
 def values_by(recipes: pl.DataFrame, measure: str, by: str) -> dict:
     """Values of ``measure`` for each value of ``by``, as needed by a box plot."""
     return {key: group[measure] for (key,), group in recipes.partition_by(by, as_dict=True).items()}

@@ -8,8 +8,8 @@ year, the season and the day of the week.
 *Weekend page: output of `make full`, real Food.com data, not redistributed here.*
 
 On the real dataset (200,066 recipes after cleaning), people post twice as many recipes on a weekday as on a
-weekend day, but the recipes themselves hardly differ. Of the eight measures compared, protein is the only one
-with p < 0.05, and the largest gap in the use of a tag is 1.12 points (`main-dish`):
+weekend day, but the recipes themselves hardly differ. Of the eleven measures compared, protein is the only one
+with p < 0.05 in a t-test, and the largest gap in the use of a tag is 1.12 points (`main-dish`):
 
 | Full dataset | Weekday | Weekend | p-value |
 |---|---|---|---|
