@@ -87,7 +87,7 @@ with your Kaggle account, and put `RAW_recipes.csv` and `interactions_train.csv`
 
 ```bash
 make full DATA_DIR=/path/to/folder       # prepare the data and serve the application
-make findings DATA_DIR=/path/to/folder   # then, in another terminal: rewrite docs/findings.md
+make findings DATA_DIR=/path/to/folder   # in another terminal: rewrite docs/findings.md
 ```
 
 Kaggle gives the licence as "Data files © Original Authors" (read on 29 December 2026). This is not an open
