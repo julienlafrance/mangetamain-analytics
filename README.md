@@ -1,6 +1,8 @@
 # Mangetamain Analytics
 
-A web application that shows how twenty years of recipes and ratings from Food.com (1999-2018) vary with the
+[![CI](https://github.com/julienlafrance/mangetamain-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/julienlafrance/mangetamain-analytics/actions/workflows/ci.yml)
+
+A web application that shows how twenty years of Food.com recipes (1999-2018), and their ratings, vary with the
 year, the season and the day of the week.
 
 ![Weekend page of the application on the full dataset](docs/images/full-weekend.png)
@@ -18,14 +20,17 @@ with p < 0.05 in a t-test, and the largest gap in the use of a tag is 1.12 point
 | Complexity score | 17.101 | 17.048 | 0.134 (t-test) |
 | Protein (% daily value) | 32.65 | 31.67 | 0.001 (t-test) |
 
+The complexity score is a convention of this project: ln(1 + minutes) + steps + 0.5 × ingredients.
+
 The other pages show that:
 
 - posting peaks in 2007 (29,790 recipes); over the years, recipes take less time (-0.46 min per year) but gain
   steps and ingredients;
-- spring has 9.7% more recipes per day than the average, and autumn recipes are the longest and most caloric;
-- the trend of the ratings depends on the file used (see [Limitations](#limitations)).
+- spring has 9.7% more recipes per day than the average, and autumn recipes are the longest and highest in
+  calories;
+- the rating trend depends on the file used (see [Limitations](#limitations)).
 
-Computed on 29 December 2026 by `make findings`. All results, with their tests and caveats:
+Computed on 30 December 2026 by `make findings`. All results, with their tests and caveats:
 [docs/findings.md](docs/findings.md).
 
 ## Try it
@@ -48,6 +53,8 @@ the weekend page 0.74 recipes per weekday against 0.39 per weekend day. Ctrl+C s
 *Weekend page, scrolled past the notice: output of `make demo`. The bars show effects written into the sample on
 purpose.*
 
+`make test` runs the tests and `make lint` the static checks. The CI runs both on every push to `main`.
+
 ## How it works
 
 `analysis` computes, `charts` draws and `views` lays out the pages; a test forbids imports in the other
@@ -55,10 +62,11 @@ direction. The pages and the [findings](docs/findings.md) call the same function
 
 The demo sample is also the test data. Its generator writes effects into the rows, such as more recipes on
 Mondays or shorter ones over the years. The tests run the application and read those effects back from its
-charts. A second sample holds no effect, and the pages must show none.
+charts. A second sample holds no effect: there, the gaps must stay within limits chosen for its size (15% between
+days of the week, for example), and the posting rate must show no significant difference.
 
 The sentences under the charts are templates: their numbers and their verdicts ("significant difference" or not)
-come from the displayed data, and follow the year range chosen on the page. In the 2025 version they were typed
+come from the displayed data, and follow the slider on the two charts that have a year range. In the 2025 version they were typed
 by hand, and several were wrong: see [what changed](docs/changes-from-original.md).
 
 Start reading at [`main.py`](src/mangetamain_analytics/main.py) (entry point),
@@ -93,11 +101,14 @@ licence: check the terms before reusing the data. The dataset comes from the pap
   On all ratings it goes down by 0.0082 points per year (p = 0.007), but with equal weights for all months the
   p-value is 0.068. The page names the file it used; the
   [preparation guide](docs/data-preparation.md#ratings) explains how to switch.
-- **Statistics.** p-values are not corrected for the number of tests. Those of the yearly regressions treat years
+- **Statistics.** Recipes are treated as independent, although 40% of them come from 1% of the contributors.
+  p-values are not corrected for the number of tests. Those of the yearly regressions treat years
   as independent, which makes them optimistic. The first and last years are incomplete.
 - **Streamlit is pinned to 1.50**, because the style sheet depends on its internal structure and breaks with 1.69.
+  The pages load their fonts from Google.
 
 ## Credits
 
-Student team project (2025). In December 2026 Julien Lafrance, one of its authors, reworked it for publication with AI coding agents; [docs/changes-from-original.md](docs/changes-from-original.md) lists what changed. Released under the [MIT licence](LICENSE), which
-does not cover the Food.com data.
+Student team project (2025). In December 2026 Julien Lafrance, one of its authors, reworked it for publication
+with AI coding agents; [docs/changes-from-original.md](docs/changes-from-original.md) lists what changed.
+Released under the [MIT licence](LICENSE), which does not cover the Food.com data.

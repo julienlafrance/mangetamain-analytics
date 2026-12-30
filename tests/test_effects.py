@@ -1,4 +1,4 @@
-"""The effects written into the sample must show on screen; the control must show none.
+"""The effects written into the sample must show on screen; without them, gaps must stay within limits.
 
 Values are read from the charts and metrics of the running application. Expected values come from
 ``EFFECTS``, or from a recount of the raw CSV that does not use the project's code.

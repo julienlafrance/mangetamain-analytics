@@ -31,6 +31,7 @@ def test_readme_full_figures_are_in_the_findings():
         r"peaks in 2007 \(([\d,]+) recipes\)": "**2007** with {} recipes",
         r"\((-[\d.]+) min per year\)": "| Preparation time (min) | {} |",
         r"use of a tag is ([\d.]+) points": "`main-dish` (-{} points)",
+        r"although ([\d.]+)% of them": "but {}% of them come from 1%",
         r"spring has ([\d.]+)% more": "| +{}% | 41.9 |",
         r"trend \(p = ([\d.]+)\)": "| Trend p-value | {} |",
         r"goes down by ([\d.]+) points per year": "| -{} |",

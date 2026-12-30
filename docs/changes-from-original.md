@@ -1,7 +1,8 @@
 # Changes from the original version
 
 The application was first written in 2025 as a student team project. Before publication, its figures were
-recomputed from the raw files with separate code, and compared with what the pages displayed. This page lists
+recomputed from the raw files with separate code, which is not in this repository, and compared with what the pages
+displayed. This page lists
 the behaviours that changed. The wrong figures of the original texts are in
 [findings.md](findings.md#figures-of-the-original-version-recomputed), next to the recomputed values.
 
@@ -33,6 +34,7 @@ the behaviours that changed. The wrong figures of the original texts are in
   not, a trend or not, close to a normal distribution or not) are chosen from the test results.
 - The texts claimed that unweighted statistics give too much weight to busy months. It is the opposite: equal weights
   give a quiet month as much influence as a busy one.
+- The conclusions appear in the demo too, since they describe whatever data is displayed.
 - The texts claimed a complete absence of trend in the ratings. The page now states the test result and the file
   it was computed from.
 - Statements that nothing on the page supported were removed, such as a loss of culinary innovation, or stews in

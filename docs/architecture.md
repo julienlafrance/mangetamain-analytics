@@ -19,7 +19,7 @@ Real and synthetic data follow the same path: only the raw files differ.
 | `data/loaders.py` | Reads the prepared files and rejects inconsistent ones |
 | `data/cached_loaders.py` | Same, behind the Streamlit cache |
 | `analysis/` | Computations: a table in, a table or a small result object out. No Streamlit, no Plotly |
-| `charts/` | Figures: results of `analysis` in, Plotly figures out. No Streamlit, no data access |
+| `charts/` | Figures: results of `analysis` in, Plotly figures out. No data access; Streamlit only through `t`, for the language |
 | `views/` | One module per page: metrics, figures and conclusions, in reading order. No test and no regression |
 | `views/layout.py` | Elements shared by the pages |
 | `i18n/translations.py` | Interface texts, in English and French |
@@ -46,8 +46,8 @@ results and verdict words in the templates, and recompute with SciPy several of 
 
 `analysis`, `charts` and `views` each hold `trends.py`, `seasonality.py` (`seasons.py` in `analysis`),
 `weekend.py` and `ratings.py`. To follow a figure of the weekend page, start from `views/weekend.py`: each section
-calls one function of `analysis/weekend.py`, passes its result to one function of `charts/weekend.py`, then fills
-in the conclusion.
+calls one function of `analysis/weekend.py`, passes the result, sometimes with the summary table, to one function of
+`charts/weekend.py`, then fills in the conclusion.
 
 What several pages need sits in `analysis/statistics.py` (weighted regression, tests), `analysis/summary.py`
 (the table by year, season or period), `charts/common.py` and `views/layout.py`. The package is not called `pages`
