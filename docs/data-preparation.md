@@ -18,6 +18,8 @@ Rules are applied in this order to `RAW_recipes.csv`:
 4. drop rows without a name or a valid date;
 5. drop rows with missing or negative calories, or without ingredients.
 
+Calories and nutrients have no upper limit, so a few extreme values weigh on their averages.
+
 Derived columns:
 
 | Column | Definition |
@@ -36,10 +38,12 @@ splitting on commas would cut "lemon, juice of" into two ingredients.
 From the ratings file, the command keeps dated ratings from 1 to 5 and drops exact duplicates. A rating of 0
 marks a comment left without a rating. The same calendar columns are added.
 
-`interactions_train.csv` is the default. To use every rating:
+`interactions_train.csv` is the default because the 2025 version used it. It holds a subset of the ratings, and
+its trend differs from that of the complete file: see [findings.md](findings.md#ratings). To prepare every rating
+and serve the application on it:
 
 ```bash
-uv run prepare_data --data-dir <folder> --interactions RAW_interactions.csv
+make full DATA_DIR=<folder> RATINGS=RAW_interactions.csv
 ```
 
 ## The manifest
@@ -51,6 +55,7 @@ uv run prepare_data --data-dir <folder> --interactions RAW_interactions.csv
 | `prepared_at` | Date and time, UTC |
 | `synthetic` | Whether the data comes from the sample generator |
 | `sources`, `outputs` | SHA-256 of the files read and of the files written |
+| `weekend_definition` | The days counted as weekend |
 | `rating_source` | Ratings file used |
 | `recipes` | Raw rows, rows removed by rules 1 to 3, thresholds of rule 3, rows kept |
 | `ratings` | Raw rows and rows kept |

@@ -4,6 +4,8 @@ SAMPLE := data/sample
 # Folder of the full dataset: make full DATA_DIR=/path/to/kaggle
 DATA_DIR ?= data/full
 PORT ?= 8501
+# Ratings file of the full dataset: make full RATINGS=RAW_interactions.csv
+RATINGS ?= interactions_train.csv
 
 .PHONY: help install sample demo full findings test lint format clean
 
@@ -21,7 +23,7 @@ demo: sample ## Run the application on the synthetic sample
 	DATA_DIR=$(SAMPLE) uv run streamlit run $(APP) --server.port $(PORT)
 
 full:    ## Prepare the Kaggle files found in DATA_DIR and run the application
-	uv run prepare_data --data-dir "$(DATA_DIR)"
+	uv run prepare_data --data-dir "$(DATA_DIR)" --interactions "$(RATINGS)"
 	DATA_DIR="$(DATA_DIR)" uv run streamlit run $(APP) --server.port $(PORT)
 
 findings: ## Recompute docs/findings.md from the full dataset in DATA_DIR
